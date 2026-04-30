@@ -1,0 +1,136 @@
+{
+  "name": "Écosystème Claude 4.6 (Mars 2026)",
+  "children": [
+    {
+      "name": "Interfaces Principales",
+      "children": [
+        {
+          "name": "Claude Chat (Discussion & Brainstorming)"
+        },
+        {
+          "name": "Claude Cowork (Exécutant & Assistant Bureau)"
+        },
+        {
+          "name": "Claude Code (Développeur & Terminal)"
+        }
+      ]
+    },
+    {
+      "name": "Concepts Clés",
+      "children": [
+        {
+          "name": "Skills (Compétences)",
+          "children": [
+            {
+              "name": "Automatisation métier réutilisable"
+            },
+            {
+              "name": "Chargement à la demande (on-demand)"
+            },
+            {
+              "name": "Structure: Métadonnées (YAML) + Workflow (MD)"
+            },
+            {
+              "name": "Auto-apprentissage et itération"
+            }
+          ]
+        },
+        {
+          "name": "Connecteurs",
+          "children": [
+            {
+              "name": "Applications: Gmail, Slack, Drive, Calendar"
+            },
+            {
+              "name": "Protocoles: MCP (Model Context Protocol)"
+            },
+            {
+              "name": "Navigation: Claude in Chrome"
+            }
+          ]
+        },
+        {
+          "name": "Computer Use",
+          "children": [
+            {
+              "name": "Contrôle clavier/souris/écran"
+            },
+            {
+              "name": "Boucle: Screenshot -> Action -> Vérification"
+            },
+            {
+              "name": "Disponible sur Mac OS (Research Preview)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Outils de Performance",
+      "children": [
+        {
+          "name": "CLI & Développement",
+          "children": [
+            {
+              "name": "API to CLI (Création de skills via API)"
+            },
+            {
+              "name": "RTK (Rust Token Killer - économie 90%)"
+            },
+            {
+              "name": "Remotion (Génération vidéo locale)"
+            }
+          ]
+        },
+        {
+          "name": "Modèles tiers",
+          "children": [
+            {
+              "name": "Nano Banana 2 (Générateur d'images 4K)"
+            },
+            {
+              "name": "Gemini Embedding 2 (Mémoire RAG)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cas d'Usage (Marketing & Business)",
+      "children": [
+        {
+          "name": "Audit SEO et Analyse Concurrentielle"
+        },
+        {
+          "name": "Copywriting (Newsletter, LinkedIn, YouTube)"
+        },
+        {
+          "name": "CRM Automatisé via Gmail"
+        },
+        {
+          "name": "Génération de sites web et apps (Lovable/Vercel)"
+        },
+        {
+          "name": "Gestion de fichiers et factures"
+        }
+      ]
+    },
+    {
+      "name": "Limitations et Sécurité",
+      "children": [
+        {
+          "name": "Risques d'injection de prompt sur le web"
+        },
+        {
+          "name": "Consommation élevée de tokens (Opus)"
+        },
+        {
+          "name": "Pas d'applications sensibles (Stripe)"
+        },
+        {
+          "name": "Nécessite ordinateur allumé (Dispatch)"
+        }
+      ]
+    }
+  ]
+}

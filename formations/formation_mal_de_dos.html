@@ -1,0 +1,484 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Routine matinale pour le mal de dos</title>
+  <style>
+    :root {
+      --ink: #1d2a2e;
+      --muted: #5f6f73;
+      --line: #d8e1df;
+      --paper: #fbfcfb;
+      --soft: #eef6f2;
+      --accent: #207a6b;
+      --accent-2: #9a5d2e;
+      --blue: #315c8a;
+      --danger: #8b2d2d;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    header {
+      padding: 32px 20px 22px;
+      background: #e8f1ed;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+      max-width: 850px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.35rem, 2.2vw, 2rem);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    a {
+      color: var(--blue);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: end;
+      margin-top: 20px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .summary div,
+    .day,
+    .exercise,
+    .notice,
+    .audio-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .summary div {
+      padding: 14px;
+      min-height: 86px;
+    }
+
+    .summary strong {
+      display: block;
+      color: var(--accent);
+      font-size: 1.25rem;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(251, 252, 251, 0.96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      text-decoration: none;
+      background: var(--white);
+      font-size: 0.92rem;
+    }
+
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-soft {
+      background: var(--soft);
+    }
+
+    .notice {
+      padding: 18px;
+      border-left: 5px solid var(--accent-2);
+    }
+
+    .notice.danger {
+      border-left-color: var(--danger);
+    }
+
+    .grid-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(160px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .day {
+      padding: 14px;
+      min-width: 160px;
+    }
+
+    .day .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .day p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .exercise {
+      overflow: hidden;
+    }
+
+    .exercise img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #edf2f0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .exercise .body {
+      padding: 14px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #edf3f7;
+      color: #29465f;
+      font-size: 0.84rem;
+    }
+
+    .audio-panel {
+      padding: 18px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 820px) {
+      .intro,
+      .two-col,
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Formation grand public, 1 semaine</p>
+      <h1>Routine d'exercice matinale pour le mal de dos</h1>
+      <div class="intro">
+        <p>Un programme simple, progressif et rassurant pour aider les participants à bouger le matin sans chercher la performance. Chaque journée ajoute une petite brique : respirer, mobiliser, activer, stabiliser, puis relier aux gestes du quotidien.</p>
+        <div class="summary">
+          <div><strong>7 jours</strong><span>progression courte</span></div>
+          <div><strong>7 à 15 min</strong><span>par matin</span></div>
+          <div><strong>7 démos</strong><span>animations incluses</span></div>
+          <div><strong>1 audio</strong><span>guidage vocal</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#securite">Sécurité</a>
+      <a href="#progression">Progression</a>
+      <a href="#demos">Démos</a>
+      <a href="#audio">Audio</a>
+      <a href="#supports">Supports</a>
+    </div>
+  </nav>
+
+  <section id="securite">
+    <div class="wrap two-col">
+      <div class="notice">
+        <h2>Règle de dosage</h2>
+        <p>Douleur 0 à 3 sur 10 : continuer si la sensation reste stable et redescend après la séance. Douleur 4 à 5 : réduire l'amplitude, ralentir ou choisir la version facile. Au-dessus de 5 : arrêter l'exercice et revenir à une option plus douce.</p>
+      </div>
+      <div class="notice danger">
+        <h2>Signes d'alerte</h2>
+        <p>Avis médical rapide en cas de traumatisme important, fièvre, perte de poids inexpliquée, douleur nocturne inhabituelle, faiblesse progressive, troubles urinaires ou intestinaux, anesthésie en selle, ou douleur qui s'aggrave franchement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="progression" class="section-soft">
+    <div class="wrap">
+      <h2>Progression sur 7 jours</h2>
+      <div class="grid-days" aria-label="Progression de la semaine">
+        <article class="day">
+          <span class="num">1</span>
+          <h3>Déverrouiller</h3>
+          <p>Respiration, bascule du bassin, essuie-glace, enfant respiré.</p>
+          <strong>7 min</strong>
+        </article>
+        <article class="day">
+          <span class="num">2</span>
+          <h3>Mobiliser</h3>
+          <p>Jour 1 avec chat-vache pour explorer le dos en douceur.</p>
+          <strong>8 min</strong>
+        </article>
+        <article class="day">
+          <span class="num">3</span>
+          <h3>Activer</h3>
+          <p>Ajout du pont fessier, sans chercher à monter haut.</p>
+          <strong>9 min</strong>
+        </article>
+        <article class="day">
+          <span class="num">4</span>
+          <h3>Stabiliser</h3>
+          <p>Bird-dog préparatoire pour garder le dos long en mouvement.</p>
+          <strong>10 min</strong>
+        </article>
+        <article class="day">
+          <span class="num">5</span>
+          <h3>Endurance</h3>
+          <p>Petit circuit lent, respiration facile, fatigue légère.</p>
+          <strong>11 min</strong>
+        </article>
+        <article class="day">
+          <span class="num">6</span>
+          <h3>Fonctionnel</h3>
+          <p>Assis-debout pour relier la routine aux gestes du quotidien.</p>
+          <strong>12 min</strong>
+        </article>
+        <article class="day">
+          <span class="num">7</span>
+          <h3>Autonomie</h3>
+          <p>Choix de 5 à 7 exercices selon le ressenti du matin.</p>
+          <strong>12 à 15 min</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="demos">
+    <div class="wrap">
+      <h2>Démonstrations</h2>
+      <div class="exercise-grid">
+        <article class="exercise">
+          <img src="formation-routine-matinale-mal-de-dos/media/demo_01_bascule_bassin.gif" alt="Démonstration animée de respiration et bascule du bassin">
+          <div class="body">
+            <h3>Respiration et bascule du bassin</h3>
+            <p>Réveiller le bassin et relâcher le bas du dos.</p>
+            <div class="chips"><span class="chip">6 respirations</span><span class="chip">Jour 1</span></div>
+          </div>
+        </article>
+        <article class="exercise">
+          <img src="formation-routine-matinale-mal-de-dos/media/demo_02_essuie_glace.gif" alt="Démonstration animée des genoux essuie-glace">
+          <div class="body">
+            <h3>Genoux essuie-glace</h3>
+            <p>Mobiliser doucement la rotation lombaire et les hanches.</p>
+            <div class="chips"><span class="chip">6 allers-retours</span><span class="chip">Jours 1 à 7</span></div>
+          </div>
+        </article>
+        <article class="exercise">
+          <img src="formation-routine-matinale-mal-de-dos/media/demo_03_chat_vache.gif" alt="Démonstration animée du chat-vache">
+          <div class="body">
+            <h3>Chat-vache</h3>
+            <p>Explorer flexion et extension sans forcer.</p>
+            <div class="chips"><span class="chip">6 cycles</span><span class="chip">Dès jour 2</span></div>
+          </div>
+        </article>
+        <article class="exercise">
+          <img src="formation-routine-matinale-mal-de-dos/media/demo_04_enfant_respire.gif" alt="Démonstration animée de la posture de l'enfant respirée">
+          <div class="body">
+            <h3>Posture de l'enfant respirée</h3>
+            <p>Calmer le tonus et respirer dans le dos.</p>
+            <div class="chips"><span class="chip">3 respirations</span><span class="chip">Option chaise</span></div>
+          </div>
+        </article>
+        <article class="exercise">
+          <img src="formation-routine-matinale-mal-de-dos/media/demo_05_pont_fessier.gif" alt="Démonstration animée du pont fessier">
+          <div class="body">
+            <h3>Pont fessier</h3>
+            <p>Activer fessiers et chaîne postérieure en douceur.</p>
+            <div class="chips"><span class="chip">6 à 10 reps</span><span class="chip">Dès jour 3</span></div>
+          </div>
+        </article>
+        <article class="exercise">
+          <img src="formation-routine-matinale-mal-de-dos/media/demo_06_bird_dog.gif" alt="Démonstration animée du bird-dog préparatoire">
+          <div class="body">
+            <h3>Bird-dog préparatoire</h3>
+            <p>Stabiliser sans bloquer la respiration.</p>
+            <div class="chips"><span class="chip">4 par côté</span><span class="chip">Dès jour 4</span></div>
+          </div>
+        </article>
+        <article class="exercise">
+          <img src="formation-routine-matinale-mal-de-dos/media/demo_07_assis_debout.gif" alt="Démonstration animée de l'assis-debout">
+          <div class="body">
+            <h3>Assis-debout</h3>
+            <p>Transférer la routine vers un geste utile du matin.</p>
+            <div class="chips"><span class="chip">5 à 8 reps</span><span class="chip">Dès jour 6</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="audio" class="section-soft">
+    <div class="wrap">
+      <div class="audio-panel">
+        <h2>Guidage audio</h2>
+        <p>La piste sonore donne des repères doux de démarrage, respiration, transition et fin. Le texte de voix off complet est fourni dans les scripts pour enregistrer une version parlée avec ta propre voix.</p>
+        <audio controls src="formation-routine-matinale-mal-de-dos/media/audio_guidage_routine_matinale.wav">
+          Votre navigateur ne peut pas lire ce fichier audio.
+        </audio>
+      </div>
+    </div>
+  </section>
+
+  <section id="supports">
+    <div class="wrap two-col">
+      <div>
+        <h2>Supports fournis</h2>
+        <ul>
+          <li><a href="formation-routine-matinale-mal-de-dos/programme_formation.md">Programme complet</a></li>
+          <li><a href="formation-routine-matinale-mal-de-dos/progression_exercices.csv">Tableau de progression</a></li>
+          <li><a href="formation-routine-matinale-mal-de-dos/scripts_videos_audio.md">Scripts vidéos et audio</a></li>
+          <li><a href="formation-routine-matinale-mal-de-dos/references.md">Références cliniques</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>À personnaliser</h2>
+        <ul>
+          <li>Ajouter ton logo, tes coordonnées et tes consignes cabinet.</li>
+          <li>Remplacer les animations par des vidéos filmées avec toi.</li>
+          <li>Adapter les variantes selon les profils : sédentaire, sportif, senior, douleur irritable.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      Support éducatif. À adapter après bilan clinique et selon les besoins de la personne.
+    </div>
+  </footer>
+</body>
+</html>
+

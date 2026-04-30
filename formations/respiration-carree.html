@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respiration carrée — Formation grand public en 2 jours</title>
+<meta name="lms:title" content="Respiration carrée">
+<meta name="lms:description" content="Formation grand public de 2 jours pour mettre en pratique la respiration carrée et gérer le stress sans forcer.">
+<meta name="lms:duration" content="2 jours">
+<meta name="lms:level" content="Grand public">
+<meta name="lms:tags" content="Respiration carrée, Stress, Relaxation, Grand public">
+<meta name="lms:badge" content="Formation grand public">
+<meta name="lms:accent" content="carrée">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0a0a0b;--surface:#141416;--surface2:#1c1c1f;--surface3:#242428;--border:#2a2a2e;--border2:#38383d;
+--text:#f5f5f7;--text2:#a1a1a6;--text3:#636366;
+--accent:#D97757;--accent2:#e89b7b;--accent-bg:rgba(217,119,87,0.1);--accent-border:rgba(217,119,87,0.25);
+--green:#34d399;--green-bg:rgba(52,211,153,0.1);--green-border:rgba(52,211,153,0.25);
+--blue:#60a5fa;--blue-bg:rgba(96,165,250,0.1);--blue-border:rgba(96,165,250,0.25);
+--yellow:#fbbf24;--yellow-bg:rgba(251,191,36,0.1);--yellow-border:rgba(251,191,36,0.25);
+--red:#f87171;--red-bg:rgba(248,113,113,0.1);--red-border:rgba(248,113,113,0.25);
+--radius:12px;--max-w:860px;--mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:15px}
+a{color:var(--accent);text-decoration:none;transition:opacity .2s}a:hover{opacity:.82}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,10,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 0}
+.topbar-inner{max-width:var(--max-w);margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px}
+.topbar .logo{font-weight:800;font-size:14px;white-space:nowrap}.topbar .logo span{color:var(--accent)}
+.pbar{flex:1;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}.pbar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width .5s;width:0%}
+.pbar-pct{font-size:12px;font-weight:700;color:var(--accent);min-width:32px;text-align:right}
+.nav-pills{display:flex;gap:4px;margin-left:12px}.nav-pill{font-size:11px;padding:4px 10px;border-radius:6px;color:var(--text3);cursor:pointer;transition:all .2s;border:1px solid transparent;text-decoration:none}
+.nav-pill:hover,.nav-pill.active{color:var(--text);background:var(--surface2);border-color:var(--border)}
+.hero{text-align:center;padding:72px 0 42px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(217,119,87,.08),rgba(10,10,11,0))}
+.badge{display:inline-block;background:var(--accent-bg);color:var(--accent);padding:5px 14px;border-radius:16px;font-size:12px;font-weight:700;letter-spacing:.5px;border:1px solid var(--accent-border);text-transform:uppercase}
+.hero h1{font-size:2.7rem;font-weight:900;line-height:1.12;margin:20px 0 14px;letter-spacing:0}.hero h1 span{color:var(--accent)}
+.hero .sub{font-size:16px;color:var(--text2);max-width:640px;margin:0 auto 28px}
+.stats-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.stat-pill{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 20px;text-align:center;min-width:96px}
+.stat-pill .n{font-size:22px;font-weight:800;color:var(--accent)}.stat-pill .l{font-size:11px;color:var(--text3);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+.stack-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:18px 0 24px}.stk{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 10px;text-align:center;transition:border-color .3s}
+.stk:hover{border-color:var(--accent)}.stk .i{font-family:var(--mono);font-size:18px;color:var(--accent);margin-bottom:4px}.stk .n{font-weight:700;font-size:13px}.stk .r{font-size:11px;color:var(--text3)}
+.lesson{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:24px;overflow:hidden;transition:border-color .3s}.lesson:hover{border-color:var(--border2)}
+.lesson-head{padding:24px 28px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:16px}.lesson-num{width:40px;height:40px;border-radius:10px;background:var(--accent-bg);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--accent);flex-shrink:0}
+.lesson-head-info{flex:1}.lesson-head-info .phase{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:4px}.lesson-head-info h3{font-size:18px;font-weight:800}.lesson-head-info .desc{font-size:13px;color:var(--text2);margin-top:4px}
+.lesson-toggle{width:28px;height:28px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:14px;flex-shrink:0;transition:transform .3s}.lesson.open .lesson-toggle{transform:rotate(180deg)}
+.lesson-body{display:none;padding:0 28px 28px;border-top:1px solid var(--border)}.lesson.open .lesson-body{display:block}
+.video-wrap{margin:20px 0;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000;position:relative}
+.video-wrap .thumb{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;background-size:cover;background-position:center;text-decoration:none}
+.video-wrap .thumb .play-btn{width:68px;height:48px;background:rgba(255,0,0,.85);border-radius:12px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.video-wrap .thumb:hover .play-btn{background:rgba(255,0,0,1)}
+.video-wrap .thumb .play-btn::after{content:'';border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.video-wrap iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
+details.transcript{margin:4px 0 20px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+details.transcript summary{padding:12px 16px;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;user-select:none}
+details.transcript summary::-webkit-details-marker{display:none}
+details.transcript summary::before{content:'▶';font-size:10px;color:var(--accent);transition:transform .2s;display:inline-block}
+details.transcript[open] summary::before{transform:rotate(90deg)}
+details.transcript .transcript-body{padding:0 16px 16px;font-size:13px;color:var(--text2);line-height:1.7}
+.chapter{margin-bottom:14px}.chapter:last-child{margin-bottom:0}
+.chapter .ch-time{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-bg);padding:2px 8px;border-radius:4px;margin-right:8px;cursor:pointer;border:1px solid var(--accent-border)}
+.chapter .ch-title{font-weight:700;color:var(--text)}
+.chapter .ch-desc{margin-top:4px;color:var(--text2)}
+.callout{border-radius:10px;padding:16px 20px;margin:16px 0;border:1px solid}.callout.tip{background:var(--accent-bg);border-color:var(--accent-border)}.callout.info{background:var(--blue-bg);border-color:var(--blue-border)}.callout.success{background:var(--green-bg);border-color:var(--green-border)}.callout.warn{background:var(--yellow-bg);border-color:var(--yellow-border)}.callout.danger{background:var(--red-bg);border-color:var(--red-border)}
+.callout .ch{font-size:13px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}.callout.tip .ch{color:var(--accent)}.callout.info .ch{color:var(--blue)}.callout.success .ch{color:var(--green)}.callout.warn .ch{color:var(--yellow)}.callout.danger .ch{color:var(--red)}
+.callout p,.callout li{font-size:13px;color:var(--text2);line-height:1.6}.callout ul{margin:8px 0 0 18px}
+.coach{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:18px;margin:20px 0;display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:center}
+.breath-square{width:240px;height:240px;border:2px solid var(--accent-border);border-radius:14px;position:relative;margin:0 auto;background:linear-gradient(135deg,rgba(217,119,87,.08),rgba(96,165,250,.05))}
+.breath-square::before{content:'';position:absolute;inset:18px;border:1px dashed var(--border2);border-radius:10px}
+.breath-dot{width:18px;height:18px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 8px rgba(217,119,87,.14);position:absolute;left:10px;bottom:10px;transition-property:left,top,bottom,right;transition-timing-function:linear}
+.breath-dot.p0{left:10px;bottom:10px;top:auto}.breath-dot.p1{left:10px;top:10px;bottom:auto}.breath-dot.p2{left:212px;top:10px;bottom:auto}.breath-dot.p3{left:212px;bottom:10px;top:auto}
+.coach-panel{display:flex;flex-direction:column;gap:12px}.phase-name{font-size:28px;font-weight:900;color:var(--accent);line-height:1}.phase-count{font-family:var(--mono);font-size:44px;font-weight:700;color:var(--text)}.cycle-line{font-size:13px;color:var(--text2)}
+.coach-controls{display:flex;gap:8px;flex-wrap:wrap}.coach-controls button,.coach-controls select{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:9px 12px;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer}
+.coach-controls button:hover,.coach-controls select:hover{border-color:var(--accent)}
+.podcast-card{background:var(--surface);border:1px solid var(--accent-border);border-radius:14px;padding:20px;margin:20px 0 24px}.podcast-kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--accent)}.podcast-card h2{font-size:19px;line-height:1.25;margin:5px 0 6px}.podcast-card p{font-size:13px;color:var(--text2);line-height:1.6}.podcast-card audio{width:100%;height:36px;margin-top:14px}.podcast-frame{width:100%;height:96px;border:1px solid var(--border);border-radius:10px;margin-top:14px;background:var(--surface2)}.podcast-note{font-family:var(--mono);font-size:11px;color:var(--text3);margin-top:8px}.podcast-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.podcast-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--text);background:var(--surface2)}.podcast-link:hover{border-color:var(--accent);opacity:1}
+.rhythm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.rhythm-step{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}.rhythm-step .k{font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}.rhythm-step .v{font-size:18px;color:var(--text);font-weight:800;margin-top:2px}
+.agenda{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.agenda-item{border:1px solid var(--border);background:var(--surface2);border-radius:10px;padding:14px}.agenda-item strong{display:block;font-size:13px;color:var(--text);margin-bottom:3px}.agenda-item span{font-size:12px;color:var(--text2)}
+.script-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:16px 0}.script-head{display:flex;justify-content:space-between;align-items:center;background:var(--surface3);border-bottom:1px solid var(--border);padding:8px 14px;font-size:12px;color:var(--text3);font-weight:700}.copy-btn{background:var(--surface);border:1px solid var(--border);color:var(--text2);padding:3px 10px;border-radius:5px;font-size:11px;cursor:pointer;font-family:inherit}.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.script-box pre{padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:var(--text2);white-space:pre-wrap}
+.actions{margin:20px 0}.actions h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.action-step{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;font-size:13px;transition:border-color .2s}.action-step:hover{border-color:var(--border2)}
+.step-check{width:22px;height:22px;border:2px solid var(--border2);border-radius:6px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px}.step-check.done{background:var(--accent);border-color:var(--accent)}.step-check.done::after{content:'\2713';color:#fff;font-size:11px;font-weight:700}.step-text{flex:1;color:var(--text2)}.step-text strong{color:var(--text);font-weight:700}
+.quiz-card{background:var(--surface);border:1px solid var(--accent-border);border-radius:14px;padding:22px;margin:24px 0}.quiz-kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:4px}.quiz-card h2{font-size:21px;line-height:1.25;margin-bottom:8px}.quiz-intro{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:18px}.quiz-form{display:grid;gap:12px}.quiz-question{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:15px;transition:border-color .2s}.quiz-question.correct{border-color:var(--green-border);background:var(--green-bg)}.quiz-question.incorrect{border-color:var(--red-border);background:var(--red-bg)}.quiz-q-head{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.quiz-q-head span{width:24px;height:24px;border-radius:7px;background:var(--accent-bg);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;color:var(--accent);font-family:var(--mono);font-size:12px;font-weight:800;flex-shrink:0}.quiz-q-head strong{font-size:14px;line-height:1.45}.quiz-option{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--border);border-radius:9px;padding:9px 10px;margin:7px 0;background:rgba(10,10,11,.18);font-size:13px;color:var(--text2);cursor:pointer}.quiz-option:hover{border-color:var(--border2)}.quiz-option input{margin-top:3px;accent-color:var(--accent)}.quiz-option.right{border-color:var(--green-border);color:var(--text);background:var(--green-bg)}.quiz-option.wrong{border-color:var(--red-border);background:var(--red-bg)}.quiz-answer{font-size:12.5px;color:var(--text2);line-height:1.55;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.quiz-btn{border:1px solid var(--accent);border-radius:9px;padding:10px 13px;background:var(--accent);color:#fff;font-family:inherit;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;cursor:pointer}.quiz-btn.secondary{background:var(--surface2);border-color:var(--border);color:var(--text2)}.quiz-btn:hover{opacity:.88}.quiz-result{margin-top:14px;font-size:14px;font-weight:800;color:var(--accent)}
+.source-list{font-size:12px;color:var(--text2);line-height:1.8}
+@media(max-width:760px){.nav-pills{display:none}.coach{grid-template-columns:1fr}.breath-square{width:220px;height:220px}.breath-dot.p2,.breath-dot.p3{left:192px}.agenda{grid-template-columns:1fr}.hero h1{font-size:2.1rem}}
+@media(max-width:600px){section{padding:40px 0}.lesson-head{padding:16px 18px 14px}.lesson-body{padding:0 18px 18px}.stats-row{gap:10px}.stat-pill{padding:10px 14px;min-width:74px}.stat-pill .n{font-size:18px}.rhythm{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+<div class="logo">Respiration <span>carrée</span></div>
+<div class="pbar"><div class="pbar-fill" id="pFill"></div></div>
+<span class="pbar-pct" id="pPct">0%</span>
+<div class="nav-pills"><a class="nav-pill" href="#L1">Base</a><a class="nav-pill" href="#L2">Pratique</a><a class="nav-pill" href="#L3">Situations</a><a class="nav-pill" href="#L4">Routine</a></div>
+</div></div>
+
+<section class="hero"><div class="container">
+<div class="badge">Formation grand public • 2 jours</div>
+<h1>Maîtriser la <span>respiration carrée</span></h1>
+<p class="sub">Un parcours simple pour apprendre le rythme 4-4-4-4, pratiquer sans forcer et l'utiliser dans les moments de stress, de concentration ou de retour au calme.</p>
+<div class="stats-row">
+<div class="stat-pill"><div class="n">2</div><div class="l">Jours</div></div>
+<div class="stat-pill"><div class="n">4</div><div class="l">Séances</div></div>
+<div class="stat-pill"><div class="n">3</div><div class="l">Vidéos</div></div>
+<div class="stat-pill"><div class="n">18</div><div class="l">Actions</div></div>
+</div>
+</div></section>
+
+<section style="padding-top:24px"><div class="container">
+<p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:12px">Ce que tu vas installer</p>
+<div class="stack-row">
+<div class="stk"><div class="i">4-4-4-4</div><div class="n">Rythme</div><div class="r">Le carré complet</div></div>
+<div class="stk"><div class="i">2-5 min</div><div class="n">Durée</div><div class="r">Pratique courte</div></div>
+<div class="stk"><div class="i">3-3-3-3</div><div class="n">Option douce</div><div class="r">Si 4 est trop long</div></div>
+<div class="stk"><div class="i">7 j</div><div class="n">Routine</div><div class="r">Autonomie</div></div>
+</div>
+
+<div class="podcast-card">
+<span class="podcast-kicker">Podcast NotebookLM</span>
+<h2>Le diaphragme, maître de votre système nerveux</h2>
+<audio controls preload="none"><source src="podcasts/Le_diaphragme_maître_de_votre_système_nerveux.m4a" type="audio/mp4"></audio>
+</div>
+
+<div class="callout warn"><div class="ch">Important santé</div><p>Cette formation est éducative, pas médicale. Ne force jamais les retenues. Si tu es enceinte, si tu as un problème cardiaque, une maladie respiratoire, des malaises, une douleur thoracique ou un essoufflement inhabituel, demande conseil à un professionnel de santé avant de pratiquer. Stoppe immédiatement en cas de vertige, panique, douleur ou inconfort marqué.</p></div>
+
+<div class="lesson open" id="L1"><div class="lesson-head" onclick="toggleLesson('L1')">
+<div class="lesson-num">1</div><div class="lesson-head-info"><div class="phase">Jour 1 — Comprendre</div><h3>Le carré : inspire, garde, expire, garde</h3><div class="desc">Objectif : comprendre le principe sans jargon et apprendre à choisir un rythme qui reste confortable.</div></div><div class="lesson-toggle">▼</div>
+</div><div class="lesson-body">
+<div class="rhythm">
+<div class="rhythm-step"><div class="k">Côté 1</div><div class="v">Inspire 4</div></div>
+<div class="rhythm-step"><div class="k">Côté 2</div><div class="v">Garde 4</div></div>
+<div class="rhythm-step"><div class="k">Côté 3</div><div class="v">Expire 4</div></div>
+<div class="rhythm-step"><div class="k">Côté 4</div><div class="v">Garde 4</div></div>
+</div>
+<div class="video-group">
+<div class="video-wrap" id="vw-IR3TELJouMU">
+<div class="thumb" style="background-image:url('https://img.youtube.com/vi/IR3TELJouMU/hqdefault.jpg')" onclick="loadVideo(this,'IR3TELJouMU',0)">
+<div class="play-btn"></div></div></div>
+<details class="transcript" open>
+<summary>Synthèse — Comprendre la respiration carrée</summary>
+<div class="transcript-body">
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'IR3TELJouMU',0)">00:00</span><span class="ch-title">Le principe du carré</span><div class="ch-desc">Repérer les quatre côtés du cycle : inspirer, retenir, expirer, retenir. À regarder avant la première pratique pour visualiser le geste.</div></div>
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'IR3TELJouMU',30)">00:30</span><span class="ch-title">Le rythme égal</span><div class="ch-desc">Comprendre pourquoi chaque phase a la même durée et pourquoi le comptage aide à stabiliser l'attention.</div></div>
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'IR3TELJouMU',60)">01:00</span><span class="ch-title">Première mise en pratique</span><div class="ch-desc">Suivre quelques cycles sans forcer, puis revenir à une respiration normale pour observer l'effet.</div></div>
+</div></details>
+</div>
+<div class="coach" aria-label="Guide visuel de respiration carrée">
+<div class="breath-square"><div class="breath-dot p0" id="breathDot"></div></div>
+<div class="coach-panel">
+<div class="phase-name" id="phaseName">Prêt</div>
+<div class="phase-count" id="phaseCount">4</div>
+<div class="cycle-line" id="cycleLine">Choisis un rythme confortable, puis démarre. Tu peux arrêter à tout moment.</div>
+<div class="coach-controls">
+<select id="rhythmSelect" aria-label="Rythme">
+<option value="4">4 secondes</option>
+<option value="3">3 secondes</option>
+<option value="5">5 secondes</option>
+</select>
+<button type="button" onclick="startCoach()">Démarrer</button>
+<button type="button" onclick="pauseCoach()">Pause</button>
+<button type="button" onclick="resetCoach()">Réinitialiser</button>
+</div>
+</div>
+</div>
+<div class="callout info"><div class="ch">Définition simple</div><p>La respiration carrée, aussi appelée respiration en boîte ou 4-4-4-4, consiste à donner la même durée aux quatre phases du souffle. Le comptage occupe l'attention et le rythme lent peut aider le corps à quitter un état de tension pour revenir vers le calme.</p></div>
+<div class="callout tip"><div class="ch">Le bon niveau d'effort</div><p>La bonne pratique doit être calme, discrète et soutenable. Si 4 secondes créent une gêne, passe en 3-3-3-3. Si tu es à l'aise après plusieurs séances, tu peux tester 5-5-5-5, mais ce n'est pas nécessaire pour réussir.</p></div>
+<div class="agenda">
+<div class="agenda-item"><strong>Quand l'utiliser</strong><span>Avant un appel, une réunion, une prise de parole, une pause de travail ou le coucher.</span></div>
+<div class="agenda-item"><strong>Quand l'éviter</strong><span>En conduisant, dans l'eau, pendant un effort intense ou si retenir l'air crée une gêne.</span></div>
+</div>
+<div class="actions"><h4>Actions</h4>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Lis le carré une fois</strong> — inspire, garde, expire, garde : quatre phases, même durée.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Teste ton confort</strong> — fais un seul cycle en 4-4-4-4, sans chercher à remplir les poumons au maximum.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Choisis ton rythme de départ</strong> — 3 secondes si tu débutes, 4 secondes si c'est confortable.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Note ton niveau de tension</strong> — de 0 à 10 avant la première vraie pratique.</div></div>
+</div>
+</div></div>
+
+<div class="lesson" id="L2"><div class="lesson-head" onclick="toggleLesson('L2')">
+<div class="lesson-num">2</div><div class="lesson-head-info"><div class="phase">Jour 1 — Pratiquer</div><h3>Faire ses premiers cycles propres</h3><div class="desc">Objectif : pratiquer 2 à 5 minutes avec une posture simple, des épaules relâchées et des pauses si besoin.</div></div><div class="lesson-toggle">▼</div>
+</div><div class="lesson-body">
+<div class="callout info"><div class="ch">Installation</div><p>Assieds-toi avec les pieds au sol, le dos soutenu si possible, les mains posées. Respire doucement par le nez si c'est confortable, puis expire par le nez ou la bouche. Laisse l'air descendre vers le bas du ventre sans pousser.</p></div>
+<div class="video-group">
+<div class="video-wrap" id="vw-y50NKxnw6yY">
+<div class="thumb" style="background-image:url('https://img.youtube.com/vi/y50NKxnw6yY/hqdefault.jpg')" onclick="loadVideo(this,'y50NKxnw6yY',0)">
+<div class="play-btn"></div></div></div>
+<details class="transcript" open>
+<summary>Synthèse — Exercice guidé 4-4-4-4</summary>
+<div class="transcript-body">
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'y50NKxnw6yY',0)">00:00</span><span class="ch-title">Installer le rythme</span><div class="ch-desc">La vidéo rappelle le cycle 4 secondes d'inspiration, 4 secondes de retenue, 4 secondes d'expiration, 4 secondes de retenue.</div></div>
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'y50NKxnw6yY',20)">00:20</span><span class="ch-title">Suivre sans forcer</span><div class="ch-desc">Utiliser la vidéo comme métronome visuel. La respiration doit rester confortable et fluide.</div></div>
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'y50NKxnw6yY',60)">01:00</span><span class="ch-title">Observer l'effet</span><div class="ch-desc">Après quelques cycles, revenir à une respiration naturelle et comparer le niveau de tension avant/après.</div></div>
+</div></details>
+</div>
+<div class="callout info"><div class="ch">Synthèse en français</div><p>Cette vidéo en anglais est retenue pour son guidage simple et récent du rythme 4-4-4-4. Pour cette formation, utilise-la comme support pratique : suis le tempo, garde une respiration modérée, puis arrête si une retenue devient inconfortable.</p></div>
+<div class="script-box"><div class="script-head"><span>Script guidé 2 minutes</span><button class="copy-btn" onclick="copyCode(this)">Copier</button></div><pre>Cycle 1 : inspire 1-2-3-4, garde 1-2-3-4, expire 1-2-3-4, garde 1-2-3-4.
+Cycle 2 : relâche le front, la mâchoire, les épaules.
+Cycle 3 : réduis l'amplitude si tu sens que tu forces.
+Cycle 4 : laisse l'expiration être régulière, sans vider brutalement.
+Fin : reprends une respiration normale pendant 30 secondes.</pre></div>
+<div class="callout success"><div class="ch">Critère de réussite</div><p>Tu as réussi si tu peux faire plusieurs cycles sans crispation, sans vertige et avec la sensation de pouvoir arrêter facilement. La régularité compte plus que la durée.</p></div>
+<div class="callout danger"><div class="ch">Signal d'arrêt</div><p>Vertige, picotements forts, sensation d'étouffement, panique, douleur ou respiration difficile : tu arrêtes, tu respires normalement et tu reviens à un rythme plus doux uniquement si tout redevient confortable.</p></div>
+<div class="actions"><h4>Actions</h4>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Installe la posture</strong> — pieds au sol, épaules basses, visage détendu.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Démarre en douceur</strong> — fais 4 cycles en 3-3-3-3 ou 4-4-4-4.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Observe l'effort</strong> — si tu forces, réduis le rythme ou retire la dernière retenue.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Refais une série</strong> — 4 cycles supplémentaires après 1 minute de respiration normale.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Compare ton état</strong> — note ton niveau de tension après la pratique.</div></div>
+</div>
+</div></div>
+
+<div class="lesson" id="L3"><div class="lesson-head" onclick="toggleLesson('L3')">
+<div class="lesson-num">3</div><div class="lesson-head-info"><div class="phase">Jour 2 — Appliquer</div><h3>Utiliser la respiration carrée dans la vraie vie</h3><div class="desc">Objectif : transformer l'exercice en outil discret pour revenir au calme ou retrouver de la concentration.</div></div><div class="lesson-toggle">▼</div>
+</div><div class="lesson-body">
+<div class="agenda">
+<div class="agenda-item"><strong>Avant un moment stressant</strong><span>4 cycles, puis une respiration normale. Tu prépares le corps sans t'endormir.</span></div>
+<div class="agenda-item"><strong>Après une tension</strong><span>2 minutes lentes pour faire redescendre le rythme et clarifier les pensées.</span></div>
+<div class="agenda-item"><strong>Concentration</strong><span>3 cycles avant de commencer une tâche, puis tu poses une seule priorité.</span></div>
+<div class="agenda-item"><strong>Sommeil</strong><span>Rythme doux, sans lutter contre les pensées. Si 4-4-4-4 gêne, reviens à 4-6 sans retenue.</span></div>
+</div>
+<div class="video-group">
+<div class="video-wrap" id="vw-6qA-Z-EioAY">
+<div class="thumb" style="background-image:url('https://img.youtube.com/vi/6qA-Z_EioAY/hqdefault.jpg')" onclick="loadVideo(this,'6qA-Z_EioAY',0)">
+<div class="play-btn"></div></div></div>
+<details class="transcript" open>
+<summary>Synthèse — 5 minutes anti-stress</summary>
+<div class="transcript-body">
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'6qA-Z_EioAY',0)">00:00</span><span class="ch-title">Entrer dans la pratique</span><div class="ch-desc">Commencer par une installation simple : posture stable, épaules relâchées, respiration douce.</div></div>
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'6qA-Z_EioAY',60)">01:00</span><span class="ch-title">Tenir plusieurs cycles</span><div class="ch-desc">Utiliser la vidéo pour maintenir le rythme pendant plusieurs minutes, sans chercher à augmenter la durée des retenues.</div></div>
+<div class="chapter"><span class="ch-time" onclick="seekVideo(this,'6qA-Z_EioAY',240)">04:00</span><span class="ch-title">Revenir au naturel</span><div class="ch-desc">Terminer par quelques respirations libres avant de reprendre une activité ou une conversation.</div></div>
+</div></details>
+</div>
+<div class="callout tip"><div class="ch">Phrase d'ancrage</div><p>Tu peux associer une phrase courte au carré : "j'inspire calme", "je garde stable", "j'expire doucement", "je reste ici". Elle aide les débutants à rester dans l'exercice sans trop réfléchir.</p></div>
+<div class="callout warn"><div class="ch">Ne pas confondre calme et performance</div><p>Allonger les retenues n'est pas le but. Pour un usage grand public, 2 à 5 minutes suffisent largement. La respiration carrée est un outil de régulation, pas un test d'apnée.</p></div>
+<div class="actions"><h4>Actions</h4>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Choisis une situation réelle</strong> — réunion, appel, trajet, pause ou coucher.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Fais 4 cycles avant</strong> — pratique avant que le stress soit au maximum.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Ajoute une phrase</strong> — utilise quatre mots simples qui suivent les quatre côtés du carré.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Reviens au naturel</strong> — termine toujours par 30 secondes de respiration libre.</div></div>
+</div>
+</div></div>
+
+<div class="lesson" id="L4"><div class="lesson-head" onclick="toggleLesson('L4')">
+<div class="lesson-num">4</div><div class="lesson-head-info"><div class="phase">Jour 2 — Automatiser</div><h3>Construire une routine simple sur 7 jours</h3><div class="desc">Objectif : repartir avec un plan court, réaliste et facile à garder sans application ni matériel.</div></div><div class="lesson-toggle">▼</div>
+</div><div class="lesson-body">
+<div class="callout info"><div class="ch">Plan 7 jours</div><p>Pratique 5 minutes par jour, idéalement au même moment. Les sources médicales grand public insistent sur la régularité : plus tu l'entraînes dans le calme, plus la technique devient disponible quand la tension monte.</p></div>
+<div class="agenda">
+<div class="agenda-item"><strong>Jours 1-2</strong><span>3-3-3-3 ou 4-4-4-4, 4 à 8 cycles, priorité au confort.</span></div>
+<div class="agenda-item"><strong>Jours 3-4</strong><span>2 minutes le matin, 2 minutes avant un moment stressant.</span></div>
+<div class="agenda-item"><strong>Jours 5-6</strong><span>Utilisation en situation réelle, puis note avant/après sur 10.</span></div>
+<div class="agenda-item"><strong>Jour 7</strong><span>Choisis ton protocole final : 3 minutes express ou 5 minutes complète.</span></div>
+</div>
+<div class="script-box"><div class="script-head"><span>Routine finale</span><button class="copy-btn" onclick="copyCode(this)">Copier</button></div><pre>1. Je m'assieds et je relâche les épaules.
+2. Je fais 4 cycles en rythme confortable.
+3. Je vérifie : aucune gêne, aucune crispation.
+4. Je continue 2 à 5 minutes.
+5. Je termine par une respiration normale et je reprends mon activité.</pre></div>
+<div class="callout success"><div class="ch">À la fin de la formation</div><p>Tu sais expliquer la technique, choisir un rythme adapté, pratiquer sans forcer et utiliser le carré dans une situation concrète. C'est suffisant pour une vraie autonomie grand public.</p></div>
+<div class="actions"><h4>Actions</h4>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Choisis ton protocole</strong> — 3 minutes express ou 5 minutes complète.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Fixe ton moment</strong> — matin, pause déjeuner, fin de journée ou coucher.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Prévois l'option douce</strong> — 3-3-3-3 si tu es fatigué ou tendu.</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Écris ton déclencheur</strong> — "quand je sens la tension monter, je fais 4 cycles".</div></div>
+<div class="action-step"><span class="step-check" onclick="toggleCheck(this)"></span><div class="step-text"><strong>Planifie 7 jours</strong> — coche chaque pratique dans ton agenda.</div></div>
+</div>
+</div></div>
+
+<div style="background:var(--surface);border:1px solid var(--accent-border);border-radius:14px;padding:20px;margin:24px 0">
+<p style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:4px">Conclusion finale</p>
+<h2 style="font-size:19px;line-height:1.25;margin:0 0 12px">L'art de bien respirer</h2>
+<div style="border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#000">
+<video controls preload="none" style="width:100%;display:block">
+<source src="podcasts/L_art_de_bien_respirer.mp4" type="video/mp4">
+</video>
+</div>
+</div>
+<div class="quiz-card" id="evaluation-finale">
+<p class="quiz-kicker">Evaluation finale</p>
+<h2>Quiz de validation sur 10 points</h2>
+<p class="quiz-intro">Reponds aux 10 questions, puis clique sur corriger. Le but est de verifier que tu sais pratiquer la respiration carree avec le bon rythme, les bonnes precautions et une routine simple.</p>
+<form id="finalQuiz" class="quiz-form">
+<div class="quiz-question" data-answer="b">
+<div class="quiz-q-head"><span>1</span><strong>Quel est le principe de base de la respiration carree ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q1" value="a"> Inspirer longtemps puis expirer tres vite.</label>
+<label class="quiz-option"><input type="radio" name="q1" value="b"> Donner la meme duree a l'inspiration, la retenue, l'expiration et la retenue finale.</label>
+<label class="quiz-option"><input type="radio" name="q1" value="c"> Respirer le plus fort possible pendant 5 minutes.</label>
+<p class="quiz-answer" hidden>Correction : la respiration carree suit quatre phases de meme duree : inspire, garde, expire, garde.</p>
+</div>
+<div class="quiz-question" data-answer="c">
+<div class="quiz-q-head"><span>2</span><strong>Si le rythme 4-4-4-4 cree une gene, que faut-il faire ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q2" value="a"> Forcer jusqu'a ce que le corps s'habitue.</label>
+<label class="quiz-option"><input type="radio" name="q2" value="b"> Passer directement a 6-6-6-6.</label>
+<label class="quiz-option"><input type="radio" name="q2" value="c"> Reduire en 3-3-3-3 ou revenir a une respiration normale.</label>
+<p class="quiz-answer" hidden>Correction : le confort prime. On reduit le rythme ou on arrete si la retenue devient inconfortable.</p>
+</div>
+<div class="quiz-question" data-answer="a">
+<div class="quiz-q-head"><span>3</span><strong>Quel est l'objectif principal de cette technique dans la formation ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q3" value="a"> Revenir au calme et mieux gerer une montee de stress.</label>
+<label class="quiz-option"><input type="radio" name="q3" value="b"> Battre un record d'apnee.</label>
+<label class="quiz-option"><input type="radio" name="q3" value="c"> Remplacer un avis medical.</label>
+<p class="quiz-answer" hidden>Correction : la respiration carree est un outil de regulation et de concentration, pas une performance ni un traitement medical.</p>
+</div>
+<div class="quiz-question" data-answer="b">
+<div class="quiz-q-head"><span>4</span><strong>Quel signal indique qu'il faut arreter immediatement l'exercice ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q4" value="a"> Une sensation de calme progressif.</label>
+<label class="quiz-option"><input type="radio" name="q4" value="b"> Vertige, panique, douleur, essoufflement ou inconfort marque.</label>
+<label class="quiz-option"><input type="radio" name="q4" value="c"> Le fait de compter mentalement.</label>
+<p class="quiz-answer" hidden>Correction : en cas de vertige, douleur, panique ou gene importante, on arrete et on revient a une respiration naturelle.</p>
+</div>
+<div class="quiz-question" data-answer="c">
+<div class="quiz-q-head"><span>5</span><strong>Avant une situation stressante, quelle pratique est adaptee ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q5" value="a"> Attendre que le stress soit au maximum.</label>
+<label class="quiz-option"><input type="radio" name="q5" value="b"> Faire 20 minutes obligatoires.</label>
+<label class="quiz-option"><input type="radio" name="q5" value="c"> Faire quelques cycles courts avant le moment stressant.</label>
+<p class="quiz-answer" hidden>Correction : quelques cycles avant la situation aident a se preparer sans attendre que la tension soit trop haute.</p>
+</div>
+<div class="quiz-question" data-answer="a">
+<div class="quiz-q-head"><span>6</span><strong>Comment terminer une pratique correctement ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q6" value="a"> Revenir a une respiration naturelle pendant environ 30 secondes.</label>
+<label class="quiz-option"><input type="radio" name="q6" value="b"> Se lever brusquement et reprendre tout de suite.</label>
+<label class="quiz-option"><input type="radio" name="q6" value="c"> Continuer les retenues jusqu'a fatigue.</label>
+<p class="quiz-answer" hidden>Correction : la fin se fait doucement, avec quelques respirations libres avant de reprendre son activite.</p>
+</div>
+<div class="quiz-question" data-answer="b">
+<div class="quiz-q-head"><span>7</span><strong>Comment mesurer simplement l'effet d'une seance ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q7" value="a"> En chronometrant la plus longue retenue possible.</label>
+<label class="quiz-option"><input type="radio" name="q7" value="b"> En notant son niveau de tension avant et apres sur 10.</label>
+<label class="quiz-option"><input type="radio" name="q7" value="c"> En comparant sa respiration a celle d'une autre personne.</label>
+<p class="quiz-answer" hidden>Correction : une note avant/apres sur 10 permet d'observer l'effet sans chercher la performance.</p>
+</div>
+<div class="quiz-question" data-answer="c">
+<div class="quiz-q-head"><span>8</span><strong>Quelle routine est proposee pour installer l'habitude ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q8" value="a"> Une seule grosse seance par mois.</label>
+<label class="quiz-option"><input type="radio" name="q8" value="b"> Des pratiques longues et difficiles tous les jours.</label>
+<label class="quiz-option"><input type="radio" name="q8" value="c"> Environ 5 minutes par jour pendant 7 jours, au meme moment si possible.</label>
+<p class="quiz-answer" hidden>Correction : la regularite courte est plus utile qu'une pratique rare ou trop intense.</p>
+</div>
+<div class="quiz-question" data-answer="a">
+<div class="quiz-q-head"><span>9</span><strong>Quelle posture favorise une pratique confortable ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q9" value="a"> Pieds au sol, epaules relachees, respiration douce.</label>
+<label class="quiz-option"><input type="radio" name="q9" value="b"> Epaules montees et poumons remplis au maximum.</label>
+<label class="quiz-option"><input type="radio" name="q9" value="c"> Respiration bloquee le plus longtemps possible.</label>
+<p class="quiz-answer" hidden>Correction : une posture stable et relachee aide a pratiquer sans crispation.</p>
+</div>
+<div class="quiz-question" data-answer="b">
+<div class="quiz-q-head"><span>10</span><strong>Dans quelle situation faut-il eviter la respiration carree ?</strong></div>
+<label class="quiz-option"><input type="radio" name="q10" value="a"> Assis au calme avant une pause.</label>
+<label class="quiz-option"><input type="radio" name="q10" value="b"> En conduisant, dans l'eau ou pendant un effort intense.</label>
+<label class="quiz-option"><input type="radio" name="q10" value="c"> Avant de noter son niveau de tension.</label>
+<p class="quiz-answer" hidden>Correction : on evite les contextes ou l'attention et la respiration naturelle sont essentielles, comme la conduite, l'eau ou l'effort intense.</p>
+</div>
+</form>
+<div class="quiz-actions">
+<button type="button" class="quiz-btn" onclick="gradeQuiz()">Corriger le quiz</button>
+<button type="button" class="quiz-btn secondary" onclick="resetQuiz()">Recommencer</button>
+</div>
+<div class="quiz-result" id="quizResult" aria-live="polite"></div>
+</div>
+<div class="callout info"><div class="ch">Sources utilisées</div><p class="source-list"><a href="https://health.clevelandclinic.org/box-breathing-benefits/" target="_blank" rel="noopener">Cleveland Clinic — Box Breathing Benefits and Techniques</a><br><a href="https://www.medicalnewstoday.com/articles/321805" target="_blank" rel="noopener">Medical News Today — Box breathing: how to do it, benefits and tips</a><br><a href="https://www.nhs.uk/conditions/stress-anxiety-depression/ways-relieve-stress/" target="_blank" rel="noopener">NHS — Breathing exercises for stress</a><br><a href="https://www.healthline.com/health/box-breathing" target="_blank" rel="noopener">Healthline — Box Breathing: How to, Benefits, and Tips</a><br><a href="https://www.youtube.com/watch?v=IR3TELJouMU" target="_blank" rel="noopener">YouTube — Respiration carrée</a><br><a href="https://www.youtube.com/watch?v=y50NKxnw6yY" target="_blank" rel="noopener">YouTube — Box Breathing Method | Reduce Stress | 4-4-4-4</a><br><a href="https://www.youtube.com/watch?v=6qA-Z_EioAY" target="_blank" rel="noopener">YouTube — Respiration carrée 5 min - Anti stress</a></p></div>
+</div></section>
+
+<footer style="border-top:1px solid var(--border);padding:40px 0;text-align:center;color:var(--text3);font-size:13px">
+<p>Respiration carrée — Formation grand public en 2 jours</p>
+<p style="margin-top:12px;font-size:12px">Progression sauvegardée localement dans ton navigateur.</p>
+</footer>
+
+<script>
+var STORAGE_KEY='lms-respiration-carree';
+var coachTimer=null,coachPhase=0,coachRemaining=4,coachCycles=0;
+var phaseNames=['Inspire','Garde','Expire','Garde'];
+var phaseTargets=['p1','p2','p3','p0'];
+function toggleLesson(id){document.getElementById(id).classList.toggle('open');saveState()}
+function toggleCheck(el){el.classList.toggle('done');updateProgress();saveState()}
+function copyCode(btn){var pre=btn.closest('.script-box').querySelector('pre');var text=pre.textContent;function done(){btn.textContent='Copié';setTimeout(function(){btn.textContent='Copier'},1300)}if(navigator.clipboard){navigator.clipboard.writeText(text).then(done);return}var area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();document.execCommand('copy');document.body.removeChild(area);done()}
+function updateProgress(){var a=document.querySelectorAll('.step-check'),d=document.querySelectorAll('.step-check.done');var p=a.length?Math.round(d.length/a.length*100):0;document.getElementById('pFill').style.width=p+'%';document.getElementById('pPct').textContent=p+'%'}
+function saveState(){var checks=document.querySelectorAll('.step-check');var lessons=document.querySelectorAll('.lesson');var state={c:[],o:[]};checks.forEach(function(x,i){if(x.classList.contains('done'))state.c.push(i)});lessons.forEach(function(x){if(x.classList.contains('open'))state.o.push(x.id)});try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){}}
+function loadState(){try{var s=JSON.parse(localStorage.getItem(STORAGE_KEY));if(!s)return;var checks=document.querySelectorAll('.step-check');(s.c||[]).forEach(function(i){if(checks[i])checks[i].classList.add('done')});(s.o||[]).forEach(function(id){var el=document.getElementById(id);if(el)el.classList.add('open')})}catch(e){}updateProgress()}
+function loadVideo(el,id,startTime){var wrap=el.closest?el.closest('.video-wrap'):el;var t=startTime?Math.floor(startTime):0;if(window.location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id+(t>0?'&t='+t:''),'_blank')}else{var params='autoplay=1&rel=0'+(t>0?'&start='+t:'');wrap.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?'+params+'" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>'}}
+function seekVideo(el,id,t){var group=el.closest('.video-group');var wrap=group?group.querySelector('.video-wrap'):el.closest('.video-wrap');if(!wrap){var body=el.closest('.lesson-body');if(body)wrap=body.querySelector('.video-wrap')}if(wrap)loadVideo(wrap,id,t)}
+function getDuration(){return parseInt(document.getElementById('rhythmSelect').value,10)||4}
+function setCoachPhase(){var dur=getDuration();var dot=document.getElementById('breathDot');dot.style.transitionDuration=dur+'s';dot.className='breath-dot '+phaseTargets[coachPhase];document.getElementById('phaseName').textContent=phaseNames[coachPhase];document.getElementById('phaseCount').textContent=coachRemaining;document.getElementById('cycleLine').textContent='Cycle '+(coachCycles+1)+' • rythme '+dur+'-'+dur+'-'+dur+'-'+dur}
+function tickCoach(){coachRemaining-=1;if(coachRemaining<=0){coachPhase=(coachPhase+1)%4;if(coachPhase===0)coachCycles+=1;coachRemaining=getDuration();setCoachPhase()}else{document.getElementById('phaseCount').textContent=coachRemaining}}
+function startCoach(){if(coachTimer)return;coachRemaining=getDuration();setCoachPhase();coachTimer=setInterval(tickCoach,1000)}
+function pauseCoach(){if(coachTimer){clearInterval(coachTimer);coachTimer=null;document.getElementById('cycleLine').textContent='Pause • reprends quand tu veux'}}
+function resetCoach(){pauseCoach();coachPhase=0;coachCycles=0;coachRemaining=getDuration();var dot=document.getElementById('breathDot');dot.style.transitionDuration='.2s';dot.className='breath-dot p0';document.getElementById('phaseName').textContent='Prêt';document.getElementById('phaseCount').textContent=getDuration();document.getElementById('cycleLine').textContent='Choisis un rythme confortable, puis démarre. Tu peux arrêter à tout moment.'}
+function gradeQuiz(){var form=document.getElementById('finalQuiz');if(!form)return;var questions=form.querySelectorAll('.quiz-question');var score=0;questions.forEach(function(q){var answer=q.getAttribute('data-answer');var checked=q.querySelector('input[type="radio"]:checked');var ok=checked&&checked.value===answer;q.classList.remove('correct','incorrect');q.classList.add(ok?'correct':'incorrect');if(ok)score+=1;q.querySelectorAll('.quiz-option').forEach(function(option){var input=option.querySelector('input');option.classList.remove('right','wrong');if(input.value===answer)option.classList.add('right');if(checked&&input.checked&&input.value!==answer)option.classList.add('wrong')});var correction=q.querySelector('.quiz-answer');if(correction)correction.hidden=false});var result=document.getElementById('quizResult');var message=score>=8?'Bravo, validation solide.':score>=6?'Bon socle, relis les corrections avant de pratiquer seul.':'Reprends les points de securite et la routine avant de recommencer.';if(result)result.textContent='Score : '+score+'/10 - '+message}
+function resetQuiz(){var form=document.getElementById('finalQuiz');if(!form)return;form.reset();form.querySelectorAll('.quiz-question').forEach(function(q){q.classList.remove('correct','incorrect');var correction=q.querySelector('.quiz-answer');if(correction)correction.hidden=true});form.querySelectorAll('.quiz-option').forEach(function(option){option.classList.remove('right','wrong')});var result=document.getElementById('quizResult');if(result)result.textContent=''}
+document.getElementById('rhythmSelect').addEventListener('change',resetCoach);
+document.querySelectorAll('.nav-pill').forEach(function(p){p.addEventListener('click',function(e){e.preventDefault();var target=document.querySelector(p.getAttribute('href'));if(target){if(!target.classList.contains('open')){target.classList.add('open');saveState()}target.scrollIntoView({behavior:'smooth'})}})});
+loadState();resetCoach();
+</script>
+</body>
+</html>

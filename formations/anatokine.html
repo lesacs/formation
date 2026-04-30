@@ -1,0 +1,2747 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Programme de préparation anatomique pré-IFMK - membre supérieur et inférieur">
+  <title>AnatoKiné - Préparation IFMK</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0A1628;
+      --bg2: #0F2040;
+      --bg3: #162B55;
+      --card: #132038;
+      --border: rgba(255,255,255,0.09);
+      --accent: #D4633A;
+      --accent2: #E8935A;
+      --accent-soft: rgba(212,99,58,0.15);
+      --gold: #C9A84C;
+      --green: #4CAF82;
+      --red: #E05C5C;
+      --text: #F0E8D8;
+      --text2: #A8B8CC;
+      --text3: #6B7E96;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-h: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Nunito, Arial, sans-serif;
+      overflow: hidden;
+      font-size: 16px;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    #app {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--nav-h) + 18px);
+      scroll-behavior: smooth;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg3);
+      border-radius: 2px;
+    }
+
+    .top-band {
+      padding: 52px 20px 18px;
+      background: linear-gradient(180deg, var(--bg2) 0%, transparent 100%);
+    }
+
+    .page-title {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .page-sub {
+      color: var(--text3);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      color: var(--text3);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      margin: 18px 0 12px;
+      padding: 0 20px;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 0 16px 14px;
+      padding: 18px;
+    }
+
+    .small-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .muted {
+      color: var(--text3);
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 0;
+      font-weight: 800;
+      padding: 15px 16px;
+      transition: transform 0.2s, opacity 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text3);
+    }
+
+    .btn-primary:active,
+    .btn-ghost:active,
+    .day-item:active,
+    .today-card:active,
+    .memo-card:active,
+    .eval-card:not(.locked):active {
+      transform: scale(0.985);
+    }
+
+    /* Onboarding */
+    #onboarding {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+      overflow-y: auto;
+    }
+
+    #onboarding.show {
+      display: flex;
+    }
+
+    .ob-slide {
+      display: none;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding: 48px 24px 32px;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .ob-slide.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .ob-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .ob-title {
+      margin-bottom: 16px;
+      color: var(--text);
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.18;
+    }
+
+    .ob-title span,
+    .home-title span {
+      color: var(--accent);
+    }
+
+    .ob-sub {
+      flex: 1;
+      margin-bottom: 28px;
+      color: var(--text2);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .ob-visual {
+      margin-bottom: 24px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .stat-grid,
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ob-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric {
+      padding: 14px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg2);
+      text-align: center;
+    }
+
+    .metric-value {
+      margin-bottom: 4px;
+      color: var(--accent);
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .metric-label {
+      color: var(--text3);
+      font-size: 10px;
+      line-height: 1.35;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg2);
+    }
+
+    .timeline-num {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .timeline-item strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .timeline-item span {
+      color: var(--text3);
+      font-size: 11px;
+    }
+
+    .format-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .format-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg2);
+    }
+
+    .format-icon {
+      flex: 0 0 34px;
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .format-row strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .format-row span {
+      color: var(--text2);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .notice,
+    .privacy {
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .notice {
+      border: 1px solid rgba(212,99,58,0.3);
+      background: rgba(212,99,58,0.1);
+    }
+
+    .privacy {
+      border: 1px solid rgba(76,175,130,0.25);
+      background: rgba(76,175,130,0.08);
+    }
+
+    .notice strong {
+      color: var(--accent2);
+    }
+
+    .privacy strong {
+      color: var(--green);
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--bg3);
+      transition: width 0.25s, background 0.25s;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: var(--accent);
+    }
+
+    /* Home */
+    .home-greeting {
+      margin-bottom: 4px;
+      color: var(--text3);
+      font-size: 13px;
+    }
+
+    .home-title {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 23px;
+      line-height: 1.25;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-label {
+      color: var(--text3);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .progress-pct {
+      color: var(--accent);
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 32px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .progress-pct span {
+      color: var(--text3);
+      font-size: 14px;
+    }
+
+    .progress-track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--bg3);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.45s ease;
+    }
+
+    .progress-weeks {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .week-mark {
+      flex: 1;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--bg3);
+    }
+
+    .week-mark.active {
+      background: var(--accent);
+    }
+
+    .week-mark.done {
+      background: var(--green);
+    }
+
+    .today-card {
+      position: relative;
+      overflow: hidden;
+      margin: 0 16px 18px;
+      padding: 20px;
+      border: 0;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--accent) 0%, #B5522D 100%);
+      color: #fff;
+      text-align: left;
+      transition: transform 0.2s;
+      width: calc(100% - 32px);
+    }
+
+    .today-card::before {
+      content: "";
+      position: absolute;
+      top: -32px;
+      right: -26px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.09);
+    }
+
+    .today-tag {
+      margin-bottom: 8px;
+      color: rgba(255,255,255,0.72);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+    }
+
+    .today-title {
+      margin-bottom: 9px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .today-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      color: rgba(255,255,255,0.75);
+      font-size: 12px;
+    }
+
+    #calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      background: var(--bg3);
+      color: var(--text3);
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .cal-day.done {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .cal-day.current {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text3);
+      font-size: 10px;
+    }
+
+    .legend-color {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--bg3);
+    }
+
+    /* Programme */
+    .week-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 16px 16px;
+      scrollbar-width: none;
+    }
+
+    .week-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .week-tab {
+      flex: 0 0 auto;
+      padding: 8px 18px;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--card);
+      color: var(--text3);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .week-tab.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .week-content {
+      padding: 0 16px;
+    }
+
+    .week-header-card {
+      margin-bottom: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .week-header-card h2 {
+      margin-bottom: 6px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 16px;
+    }
+
+    .week-header-card p {
+      color: var(--text3);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+
+    .day-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text);
+      text-align: left;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .day-num {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--bg3);
+      color: var(--text3);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .day-item.current .day-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .day-item.done {
+      border-color: rgba(76,175,130,0.35);
+    }
+
+    .day-item.done .day-num {
+      background: rgba(76,175,130,0.18);
+      color: var(--green);
+    }
+
+    .day-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .day-title {
+      margin-bottom: 3px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .day-meta {
+      color: var(--text3);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .day-status {
+      flex: 0 0 auto;
+      color: var(--text3);
+      font-size: 18px;
+    }
+
+    /* Révisions */
+    .memo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0 16px;
+    }
+
+    .memo-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text);
+      padding: 16px 12px;
+      text-align: left;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .memo-icon {
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .memo-title {
+      margin-bottom: 4px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .memo-count {
+      color: var(--text3);
+      font-size: 11px;
+    }
+
+    .memo-bar {
+      height: 3px;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 3px;
+      background: var(--bg3);
+    }
+
+    .memo-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .glossary {
+      display: grid;
+      gap: 8px;
+      padding: 0 16px;
+    }
+
+    .glossary-term strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--accent2);
+      font-size: 13px;
+    }
+
+    .glossary-term span {
+      color: var(--text3);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Évaluation */
+    .eval-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 16px;
+    }
+
+    .eval-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--text);
+      padding: 18px;
+      text-align: left;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .eval-card.locked {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .eval-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .eval-title {
+      margin-bottom: 5px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .eval-desc {
+      color: var(--text3);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge.locked {
+      background: var(--bg3);
+      color: var(--text3);
+    }
+
+    .badge.available {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge.done {
+      border: 1px solid rgba(76,175,130,0.35);
+      background: rgba(76,175,130,0.15);
+      color: var(--green);
+    }
+
+    .eval-parts {
+      display: grid;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--text3);
+      font-size: 12px;
+    }
+
+    .demo-btn {
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text3);
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .platform-box {
+      margin: 20px 16px 12px;
+      padding: 18px;
+      border: 1px solid rgba(76,175,130,0.22);
+      border-radius: var(--radius);
+      background: rgba(76,175,130,0.08);
+    }
+
+    .platform-box .kicker {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .platform-box h2 {
+      margin-bottom: 8px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .platform-box p {
+      color: var(--text3);
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .inline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    #platform-form {
+      display: none;
+      padding: 0 16px 20px;
+    }
+
+    #platform-form.show {
+      display: block;
+    }
+
+    .likert-group,
+    .open-q-group {
+      margin-bottom: 16px;
+    }
+
+    .likert-q,
+    .open-q-label {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .likert-scale {
+      display: flex;
+      gap: 6px;
+    }
+
+    .likert-btn {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text3);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .likert-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .likert-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+      color: var(--text3);
+      font-size: 10px;
+    }
+
+    .open-textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text);
+      outline: 0;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .open-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--card);
+      color: var(--text2);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .chip.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Profile */
+    .avatar {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      font-size: 31px;
+    }
+
+    .profile-name {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: minmax(90px, 1fr) 2fr 38px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--text2);
+      font-size: 12px;
+    }
+
+    .domain-bar {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--bg3);
+    }
+
+    .domain-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .settings-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border: 0;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .settings-row:last-child {
+      border-bottom: 0;
+    }
+
+    /* Lesson */
+    #lesson-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    #lesson-screen.show {
+      display: flex;
+    }
+
+    .lesson-topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      padding: 48px 16px 16px;
+      background: linear-gradient(180deg, var(--bg2) 0%, transparent 100%);
+    }
+
+    .icon-btn {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .icon-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .lesson-topbar-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .lesson-tag {
+      color: var(--text3);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .lesson-heading {
+      font-size: 15px;
+      font-weight: 800;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .lesson-time {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--card);
+      color: var(--text3);
+      padding: 4px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .lesson-progress {
+      flex: 0 0 auto;
+      height: 3px;
+      background: var(--bg3);
+    }
+
+    .lesson-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .lesson-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+    }
+
+    .lesson-title {
+      margin-bottom: 8px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 23px;
+      line-height: 1.28;
+    }
+
+    .lesson-intro {
+      margin-bottom: 18px;
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .media-block,
+    .content-block,
+    .quiz-container {
+      margin-bottom: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .media-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .media-label {
+      color: var(--text3);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .media-panel {
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      padding: 22px;
+      background: var(--bg2);
+      color: var(--text3);
+      text-align: center;
+    }
+
+    .media-panel strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text2);
+      font-size: 14px;
+    }
+
+    .youtube-card {
+      padding: 16px;
+      background: var(--bg2);
+    }
+
+    .youtube-title {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .youtube-desc {
+      color: var(--text3);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .youtube-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .youtube-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      border: 0;
+      border-radius: 8px;
+      background: #d92525;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .youtube-link.secondary {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text2);
+    }
+
+    .content-block {
+      padding: 16px;
+    }
+
+    .content-block h3 {
+      margin-bottom: 10px;
+      color: var(--accent2);
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 16px;
+    }
+
+    .content-block p,
+    .content-block li {
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .content-block ul {
+      display: grid;
+      gap: 9px;
+      padding-left: 18px;
+    }
+
+    .key-points {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .key-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+    }
+
+    .kp-dot {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .key-point p {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .quiz-container {
+      padding: 20px;
+    }
+
+    .quiz-progress-text {
+      margin-bottom: 8px;
+      color: var(--text3);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .quiz-question {
+      margin-bottom: 16px;
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg2);
+      color: var(--text);
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--green);
+      background: rgba(76,175,130,0.14);
+      color: var(--green);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--red);
+      background: rgba(224,92,92,0.14);
+      color: var(--red);
+    }
+
+    .quiz-opt[disabled] {
+      cursor: default;
+    }
+
+    .quiz-feedback {
+      display: none;
+      margin-top: 12px;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.correct {
+      border: 1px solid rgba(76,175,130,0.25);
+      background: rgba(76,175,130,0.1);
+    }
+
+    .quiz-feedback.wrong {
+      border: 1px solid rgba(224,92,92,0.25);
+      background: rgba(224,92,92,0.1);
+    }
+
+    .quiz-next-btn {
+      display: none;
+      width: 100%;
+      margin-top: 12px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .quiz-next-btn.show {
+      display: block;
+    }
+
+    .score-circle {
+      width: 86px;
+      height: 86px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 16px;
+      border: 3px solid var(--accent);
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 24px;
+    }
+
+    .lesson-footer {
+      flex: 0 0 auto;
+      padding: 12px 16px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: rgba(10,22,40,0.96);
+      backdrop-filter: blur(18px);
+    }
+
+    .lesson-nav {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lesson-nav-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--card);
+      color: var(--text2);
+      padding: 14px;
+      font-weight: 800;
+    }
+
+    .lesson-nav-btn.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Bottom nav */
+    #bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      height: var(--nav-h);
+      padding-bottom: env(safe-area-inset-bottom);
+      border-top: 1px solid var(--border);
+      background: rgba(10,22,40,0.96);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--text3);
+      padding: 8px 0;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 16px);
+      z-index: 300;
+      max-width: calc(100% - 32px);
+      transform: translateX(-50%) translateY(18px);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      background: var(--bg3);
+      color: var(--text);
+      padding: 12px 18px;
+      opacity: 0;
+      pointer-events: none;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 740px) {
+      body {
+        background: #06111f;
+      }
+
+      #app,
+      #onboarding,
+      #lesson-screen {
+        width: min(520px, 100%);
+        margin: 0 auto;
+        border-inline: 1px solid rgba(255,255,255,0.06);
+      }
+
+      #bottom-nav {
+        left: 50%;
+        width: min(520px, 100%);
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="onboarding" class="show" aria-label="Introduction au programme">
+    <section class="ob-slide active" data-slide="0">
+      <div class="ob-badge">Pré-IFMK 2025</div>
+      <h1 class="ob-title">Bienvenue dans<br><span>AnatoKiné</span></h1>
+      <p class="ob-sub">
+        Tu intègres un IFMK via une licence Sciences de la Vie. Cette voie est solide, mais elle ne comporte pas toujours de cours d'anatomie fonctionnelle. En 4 semaines, tu poses les bases utiles pour comprendre le membre supérieur et le membre inférieur.
+      </p>
+      <div class="ob-visual">
+        <div class="ob-stat-grid">
+          <div class="metric"><div class="metric-value">4</div><div class="metric-label">Semaines</div></div>
+          <div class="metric"><div class="metric-value">40</div><div class="metric-label">Sessions guidées</div></div>
+          <div class="metric"><div class="metric-value">45'</div><div class="metric-label">En moyenne</div></div>
+          <div class="metric"><div class="metric-value">~28h</div><div class="metric-label">Charge totale</div></div>
+        </div>
+      </div>
+      <div class="dots" data-dots></div>
+      <button class="btn-primary" data-ob-next>Commencer</button>
+    </section>
+
+    <section class="ob-slide" data-slide="1">
+      <div class="ob-badge">Organisation</div>
+      <h1 class="ob-title">4 semaines,<br><span>une progression</span></h1>
+      <p class="ob-sub">Chaque semaine s'appuie sur la précédente. L'objectif n'est pas de tout réciter, mais de comprendre l'architecture fonctionnelle du corps.</p>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-num">S1</div><div><strong>Langage anatomique + ostéologie MS</strong><span>Plans, axes, os du membre supérieur</span></div></div>
+        <div class="timeline-item"><div class="timeline-num">S2</div><div><strong>Arthrologie & myologie MS</strong><span>Articulations, muscles, nerfs</span></div></div>
+        <div class="timeline-item"><div class="timeline-num">S3</div><div><strong>Ostéologie & arthrologie MI</strong><span>Os et articulations du membre inférieur</span></div></div>
+        <div class="timeline-item"><div class="timeline-num">S4</div><div><strong>Myologie MI + révision intégrée</strong><span>Muscles, cas cliniques, évaluation finale</span></div></div>
+      </div>
+      <div class="notice"><strong>Conseil clé :</strong> 30 minutes régulières chaque jour valent mieux que 3 heures le week-end.</div>
+      <div class="dots" data-dots></div>
+      <button class="btn-primary" data-ob-next>Suivant</button>
+      <button class="btn-ghost" data-ob-prev>Retour</button>
+    </section>
+
+    <section class="ob-slide" data-slide="2">
+      <div class="ob-badge">Format</div>
+      <h1 class="ob-title">Chaque session,<br><span>un parcours complet</span></h1>
+      <p class="ob-sub">Chaque journée combine lecture active, points cliniques, synthèse et quiz.</p>
+      <div class="format-list">
+        <div class="format-row"><div class="format-icon">▣</div><div><strong>Image ou repère visuel</strong><span>Vue d'ensemble du segment anatomique.</span></div></div>
+        <div class="format-row"><div class="format-icon">♪</div><div><strong>Podcast ou contexte</strong><span>Introduction narrative courte.</span></div></div>
+        <div class="format-row"><div class="format-icon">≡</div><div><strong>Contenu structuré</strong><span>Notions essentielles et lien fonctionnel.</span></div></div>
+        <div class="format-row"><div class="format-icon">▶</div><div><strong>Vidéo d'approfondissement</strong><span>Ressource externe quand utile.</span></div></div>
+        <div class="format-row"><div class="format-icon">✓</div><div><strong>Quiz formatif</strong><span>Score, feedback et cartes mémo.</span></div></div>
+      </div>
+      <div class="dots" data-dots></div>
+      <button class="btn-primary" data-ob-next>Suivant</button>
+      <button class="btn-ghost" data-ob-prev>Retour</button>
+    </section>
+
+    <section class="ob-slide" data-slide="3">
+      <div class="ob-badge">Confidentialité</div>
+      <h1 class="ob-title">Avant de<br><span>commencer</span></h1>
+      <p class="ob-sub">Les données restent sur ton appareil. Les scores servent à t'aider à te situer et à générer tes révisions.</p>
+      <div class="privacy">
+        <strong>Évaluation anonyme de la plateforme :</strong><br>
+        à la fin du programme, tu peux donner ton avis. Aucun champ identifiant n'est demandé.
+      </div>
+      <div class="notice"><strong>Important :</strong> l'évaluation finale est un outil de positionnement personnel. Elle n'est pas transmise à l'IFMK.</div>
+      <div class="dots" data-dots></div>
+      <button class="btn-primary" id="start-app-btn">Je commence le programme</button>
+      <button class="btn-ghost" data-ob-prev>Retour</button>
+    </section>
+  </div>
+
+  <div id="app">
+    <main id="screen-accueil" class="screen active" aria-label="Accueil">
+      <header class="top-band">
+        <div class="home-greeting">Bon courage,</div>
+        <div class="home-title">Prépare ta rentrée <span>IFMK</span></div>
+      </header>
+
+      <section class="card" aria-label="Progression globale">
+        <div class="progress-top">
+          <div>
+            <div class="progress-label">Progression globale</div>
+            <div class="page-sub" id="progress-week-label">Semaine 1 - Langage anatomique</div>
+          </div>
+          <div class="progress-pct" id="progress-percent">0<span>%</span></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-weeks" id="progress-weeks"></div>
+      </section>
+
+      <div class="section-title">Session du jour</div>
+      <button class="today-card" id="today-card" type="button">
+        <div class="today-tag" id="today-tag">Jour 1 - Semaine 1</div>
+        <div class="today-title" id="today-title">Introduction au langage anatomique</div>
+        <div class="today-meta" id="today-meta"></div>
+      </button>
+
+      <div class="section-title">Tes statistiques</div>
+      <section class="card">
+        <div class="stat-grid">
+          <div class="metric"><div class="metric-value" id="stat-days">0</div><div class="metric-label">Jours complétés</div></div>
+          <div class="metric"><div class="metric-value" id="stat-score">-</div><div class="metric-label">Score moyen</div></div>
+          <div class="metric"><div class="metric-value" id="stat-streak">0</div><div class="metric-label">Suite actuelle</div></div>
+        </div>
+      </section>
+
+      <div class="section-title">Calendrier 4 semaines</div>
+      <section class="card">
+        <div id="calendar-grid" aria-label="Calendrier des 40 sessions"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-color" style="background: var(--green)"></span>Complété</span>
+          <span class="legend-item"><span class="legend-color" style="background: var(--accent)"></span>Session actuelle</span>
+          <span class="legend-item"><span class="legend-color"></span>À venir</span>
+        </div>
+      </section>
+    </main>
+
+    <main id="screen-programme" class="screen" aria-label="Programme">
+      <header class="top-band">
+        <h1 class="page-title">Programme complet</h1>
+        <p class="page-sub">40 sessions - 4 semaines - environ 28h</p>
+      </header>
+      <div class="week-tabs" id="week-tabs" role="tablist"></div>
+      <section class="week-content" id="week-content"></section>
+    </main>
+
+    <main id="screen-revisions" class="screen" aria-label="Révisions">
+      <header class="top-band">
+        <h1 class="page-title">Révisions</h1>
+        <p class="page-sub">Cartes mémo générées à partir des erreurs aux quiz.</p>
+      </header>
+      <section class="notice" style="margin: 0 16px 16px;">Les cartes mémo restent locales sur ton appareil. Plus tu réponds aux quiz, plus elles deviennent ciblées.</section>
+      <div class="memo-grid" id="memo-grid"></div>
+      <div class="section-title">Glossaire anatomique</div>
+      <section class="glossary" id="glossary"></section>
+    </main>
+
+    <main id="screen-evaluation" class="screen" aria-label="Évaluations">
+      <header class="top-band">
+        <h1 class="page-title">Évaluations</h1>
+        <p class="page-sub">Bilans formatifs hebdomadaires et positionnement final.</p>
+      </header>
+      <section class="eval-cards" id="eval-cards"></section>
+      <section class="platform-box">
+        <div class="kicker">Module 6 - Évaluation de la plateforme</div>
+        <h2>Ton avis nous aide à améliorer le programme</h2>
+        <p>Disponible après l'évaluation finale. Aperçu anonyme, environ 8 minutes.</p>
+        <button class="inline-btn" id="platform-toggle" type="button">Aperçu du formulaire</button>
+      </section>
+      <section id="platform-form"></section>
+    </main>
+
+    <main id="screen-profil" class="screen" aria-label="Profil">
+      <header class="top-band">
+        <div class="avatar">IF</div>
+        <div class="profile-name">Étudiant·e IFMK</div>
+        <p class="page-sub">Promotion 2025 - Voie Sciences de la Vie</p>
+      </header>
+      <section class="card">
+        <div class="profile-stats">
+          <div class="metric"><div class="metric-value" id="profile-days">0</div><div class="metric-label">Sessions</div></div>
+          <div class="metric"><div class="metric-value" id="profile-score">-</div><div class="metric-label">Score moyen</div></div>
+          <div class="metric"><div class="metric-value" id="profile-memos">0</div><div class="metric-label">Cartes mémo</div></div>
+        </div>
+      </section>
+      <div class="section-title">Profil par domaine</div>
+      <section class="card" id="domain-profile"></section>
+      <div class="section-title">Réglages</div>
+      <section class="card">
+        <button class="settings-row" type="button" data-toast="Les rappels sont prêts à être configurés."><span>Rappel quotidien</span><span class="muted">Configurer</span></button>
+        <button class="settings-row" type="button" data-toast="Le mode hors-ligne dépendra du cache du navigateur."><span>Mode hors-ligne</span><span style="color: var(--green)">Prévu</span></button>
+        <button class="settings-row" type="button" id="reset-btn"><span style="color: var(--red)">Réinitialiser la progression</span><span class="muted">Effacer</span></button>
+      </section>
+      <p class="page-sub" style="padding: 0 16px 20px; text-align: center;">AnatoKiné v1.0 - Programme de préparation pré-IFMK.</p>
+    </main>
+
+    <nav id="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-btn active" type="button" data-screen="accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Accueil
+      </button>
+      <button class="nav-btn" type="button" data-screen="programme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Programme
+      </button>
+      <button class="nav-btn" type="button" data-screen="revisions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Révisions
+      </button>
+      <button class="nav-btn" type="button" data-screen="evaluation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Éval.
+      </button>
+      <button class="nav-btn" type="button" data-screen="profil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profil
+      </button>
+    </nav>
+  </div>
+
+  <aside id="lesson-screen" aria-label="Session en cours">
+    <div class="lesson-topbar">
+      <button class="icon-btn" type="button" id="lesson-close" aria-label="Fermer la leçon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="lesson-topbar-info">
+        <div class="lesson-tag" id="lesson-tag">Semaine 1 - Jour 1</div>
+        <div class="lesson-heading" id="lesson-heading">Langage anatomique</div>
+      </div>
+      <div class="lesson-time" id="lesson-time">~45 min</div>
+    </div>
+    <div class="lesson-progress"><div class="lesson-progress-fill" id="lesson-progress-fill"></div></div>
+    <div class="lesson-body" id="lesson-body"></div>
+    <div class="lesson-footer">
+      <div class="lesson-nav">
+        <button class="lesson-nav-btn" type="button" id="lesson-prev">Précédent</button>
+        <button class="lesson-nav-btn primary" type="button" id="lesson-next">Suivant</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "anatokine_state_v3";
+    const TOTAL_DAYS = 40;
+
+    const DEFAULT_STATE = {
+      onboarded: false,
+      completedDays: [],
+      quizScores: {},
+      memoCards: [],
+      demoFinalUnlocked: false
+    };
+
+    let state = loadState();
+    let currentWeek = 1;
+    let onboardingIndex = 0;
+    let lessonRuntime = null;
+    let toastTimer = null;
+
+    const WEEKS = [
+      {
+        number: 1,
+        title: "Langage anatomique & ostéologie MS",
+        objective: "Maîtriser les repères spatiaux et identifier les pièces osseuses du membre supérieur.",
+        days: [
+          day(1, "Introduction au langage anatomique", "Plans, axes, termes directionnels", "~45 min", "video"),
+          day(2, "Mouvements du corps", "Flexion, extension, rotation, abduction/adduction", "~40 min", "video"),
+          day(3, "Ceinture scapulaire - clavicule", "Morphologie, repères, fonction d'entretoise", "~40 min", "book"),
+          day(4, "Ceinture scapulaire - scapula", "Faces, bords, angles, processus", "~45 min", "book"),
+          day(5, "Humérus", "Tête, col, tubercules, épicondyles", "~45 min", "book"),
+          day(6, "Radius & ulna", "Différenciation, styloïdes, pronosupination", "~45 min", "video"),
+          day(7, "Cas clinique - fractures du coude", "Raisonnement anatomique appliqué", "~30 min", "eval"),
+          day(8, "Os du carpe", "8 os, 2 rangées, scaphoïde", "~50 min", "book"),
+          day(9, "Métacarpe & phalanges", "Rayons, opposition du pouce, 14 phalanges", "~40 min", "book"),
+          day(10, "Révision S1 - évaluation formative", "Bilan langage et ostéologie MS", "~60 min", "eval")
+        ]
+      },
+      {
+        number: 2,
+        title: "Arthrologie & myologie MS",
+        objective: "Comprendre les articulations et les muscles moteurs principaux du membre supérieur.",
+        days: [
+          day(11, "Articulation glénohumérale", "Surfaces, labrum, stabilité dynamique", "~50 min", "video"),
+          day(12, "AC, SC & rythme scapulohuméral", "Coordination de la ceinture scapulaire", "~45 min", "book"),
+          day(13, "Articulation du coude", "3 articulations, flexion-extension, pivot radial", "~45 min", "video"),
+          day(14, "Poignet & main - arthrologie", "Radio-carpienne, canal carpien, IPP/IPD", "~45 min", "book"),
+          day(15, "Coiffe des rotateurs", "SITS, stabilisation de l'épaule", "~55 min", "video"),
+          day(16, "Deltoïde, biceps & triceps", "Moteurs du bras et du coude", "~50 min", "book"),
+          day(17, "Loge antérieure de l'avant-bras", "Fléchisseurs et préhension", "~50 min", "book"),
+          day(18, "Loge postérieure de l'avant-bras", "Extenseurs et tennis elbow", "~45 min", "video"),
+          day(19, "Nerfs du membre supérieur", "Médian, ulnaire, radial", "~50 min", "video"),
+          day(20, "Révision S2 - bilan MS complet", "Arthrologie, myologie et nerfs", "~60 min", "eval")
+        ]
+      },
+      {
+        number: 3,
+        title: "Ostéologie & arthrologie MI",
+        objective: "Maîtriser l'architecture osseuse et articulaire du membre inférieur.",
+        days: [
+          day(21, "Bassin osseux", "Ilion, ischion, pubis, acétabulum", "~50 min", "video"),
+          day(22, "Fémur", "Tête, col, trochanters, angle cervico-diaphysaire", "~45 min", "book"),
+          day(23, "Genou - épiphyses et patella", "Condyles, plateau tibial, patella", "~45 min", "video"),
+          day(24, "Ménisques & ligaments du genou", "Croisés, collatéraux, stabilité", "~50 min", "video"),
+          day(25, "Tibia & fibula", "Os porteur, malléoles, repères cliniques", "~40 min", "book"),
+          day(26, "Talus & calcanéus", "Mortaise, sous-talienne, tendon d'Achille", "~45 min", "video"),
+          day(27, "Avant-pied", "Naviculaire, cuboïde, cunéiformes, métatarses", "~40 min", "book"),
+          day(28, "Arches du pied", "Arches longitudinales et transversale", "~40 min", "video"),
+          day(29, "Articulations du membre inférieur", "Hanche, genou, cheville, chaîne cinétique", "~50 min", "video"),
+          day(30, "Révision S3 - bilan MI osseux", "Bassin, genou, pied et articulations", "~60 min", "eval")
+        ]
+      },
+      {
+        number: 4,
+        title: "Myologie MI + révision intégrée",
+        objective: "Consolider les muscles clés et intégrer les deux membres en vision fonctionnelle.",
+        days: [
+          day(31, "Fessiers & pelvi-trochantériens", "Stabilité du bassin et rotation de hanche", "~50 min", "video"),
+          day(32, "Quadriceps & ischio-jambiers", "Antagonistes de la cuisse", "~55 min", "video"),
+          day(33, "Adducteurs & tenseur du fascia lata", "Équilibre médio-latéral et BIT", "~45 min", "book"),
+          day(34, "Loges musculaires de la jambe", "Antérieure, postérieure, latérale", "~50 min", "video"),
+          day(35, "Triceps sural & intrinsèques du pied", "Propulsion et arche plantaire", "~45 min", "video"),
+          day(36, "Nerfs du membre inférieur", "Fémoral, obturateur, sciatique, fibulaire", "~50 min", "video"),
+          day(37, "Révision croisée MS / MI", "Homologies et comparaisons fonctionnelles", "~50 min", "book"),
+          day(38, "Cas cliniques fonctionnels intégrés", "Raisonnement clinique guidé", "~55 min", "eval"),
+          day(39, "Synthèse finale", "Les 10 points cliniques à retenir", "~50 min", "book"),
+          day(40, "Évaluation finale de positionnement", "100 points - membres supérieur et inférieur", "~75 min", "final")
+        ]
+      }
+    ];
+
+    const DETAILS = {
+      1: details(
+        "Le langage anatomique",
+        "Avant d'apprendre les os et les muscles, tu dois maîtriser le vocabulaire commun aux professionnels de santé.",
+        ["La position anatomique est la référence universelle : debout, face en avant, paumes vers l'avant.", "Plan sagittal : flexion/extension. Plan frontal : abduction/adduction. Plan transversal : rotations.", "Proximal signifie proche de la racine du membre ; distal signifie éloigné."],
+        "Dire qu'une structure est antérieure, médiale ou distale n'a de sens que si tout le monde parle depuis la même position de référence.",
+        [
+          q("La flexion de l'épaule se produit principalement dans quel plan ?", ["Plan frontal", "Plan sagittal", "Plan transversal", "Plan diagonal"], 1, "La flexion et l'extension sont décrites dans le plan sagittal."),
+          q("Le poignet est quoi par rapport au coude ?", ["Proximal", "Latéral", "Distal", "Médial"], 2, "Le poignet est plus éloigné de la racine du membre que le coude : il est distal."),
+          q("En position anatomique, les paumes regardent :", ["Vers l'arrière", "Vers le sol", "Vers l'avant", "Vers le corps"], 2, "La position anatomique place les paumes vers l'avant.")
+        ]
+      ),
+      2: details(
+        "Décrire le mouvement avec précision",
+        "Le mouvement se décrit avec des couples opposés : flexion/extension, abduction/adduction, rotation interne/externe.",
+        ["La flexion diminue l'angle entre deux segments ; l'extension l'augmente.", "L'abduction éloigne de la ligne médiane ; l'adduction rapproche.", "La pronation amène la paume vers le bas ; la supination l'amène vers le haut."],
+        "En bilan kiné, nommer le mouvement exact évite de confondre limitation articulaire, douleur et compensation.",
+        [
+          q("Ramener un bras tendu sur le côté vers le corps correspond à :", ["Abduction", "Adduction", "Flexion", "Rotation interne"], 1, "L'adduction rapproche un membre de la ligne médiane."),
+          q("La supination de l'avant-bras place la paume :", ["Vers le haut", "Vers le bas", "Vers l'arrière", "Vers le dedans"], 0, "La supination correspond à la paume vers le haut.")
+        ]
+      ),
+      3: details(
+        "La clavicule",
+        "La clavicule est l'entretoise qui maintient l'épaule à distance du thorax.",
+        ["Extrémité médiale : articulation sterno-claviculaire, seule jonction osseuse directe MS-thorax.", "Extrémité latérale : articulation acromio-claviculaire.", "Le tiers moyen est la zone la plus fréquemment fracturée."],
+        "Une fracture de clavicule limite rapidement l'élévation du bras, même si l'épaule elle-même n'est pas lésée.",
+        [
+          q("La seule jonction osseuse directe entre le membre supérieur et le thorax est :", ["AC", "GH", "SC", "Radio-ulnaire"], 2, "La sterno-claviculaire relie la clavicule au sternum."),
+          q("La fonction mécanique principale de la clavicule est :", ["Protéger le coude", "Servir d'entretoise", "Fléchir l'épaule", "Former le carpe"], 1, "Elle maintient l'épaule latéralisée.")
+        ]
+      ),
+      4: details(
+        "La scapula",
+        "La scapula est un os plat mobile posé sur le thorax, essentiel aux grandes amplitudes de l'épaule.",
+        ["L'épine scapulaire sépare les fosses sus-épineuse et sous-épineuse.", "L'acromion forme le toit de l'épaule et s'articule avec la clavicule.", "La cavité glénoïde reçoit la tête humérale."],
+        "Une scapula mal contrôlée perturbe le rythme scapulo-huméral et favorise les douleurs d'épaule.",
+        [
+          q("La cavité glénoïde reçoit :", ["La clavicule", "La tête humérale", "Le radius", "Le sternum"], 1, "Elle forme avec la tête humérale l'articulation glénohumérale."),
+          q("L'acromion appartient à :", ["La clavicule", "La scapula", "L'humérus", "Le sternum"], 1, "C'est un prolongement latéral de l'épine scapulaire.")
+        ]
+      ),
+      5: details(
+        "L'humérus",
+        "L'humérus est l'os long unique du bras, entre épaule et coude.",
+        ["La tête humérale s'articule avec la glène.", "Le tubercule majeur reçoit trois muscles de la coiffe ; le tubercule mineur reçoit le sous-scapulaire.", "L'épicondyle latéral est l'origine des extenseurs du poignet."],
+        "Une fracture du col chirurgical peut menacer le nerf axillaire ; une fracture diaphysaire peut menacer le nerf radial.",
+        [
+          q("Le sous-scapulaire s'insère sur :", ["Tubercule majeur", "Tubercule mineur", "Olécrâne", "Épicondyle latéral"], 1, "Le sous-scapulaire est le seul muscle de la coiffe sur le tubercule mineur."),
+          q("Le tennis elbow touche surtout l'origine des muscles sur :", ["Épicondyle médial", "Épicondyle latéral", "Col anatomique", "Tubercule mineur"], 1, "Les extenseurs du poignet s'originent sur l'épicondyle latéral.")
+        ]
+      ),
+      6: details(
+        "Radius & ulna",
+        "Le radius est du côté du pouce, l'ulna du côté de l'auriculaire.",
+        ["L'olécrâne est la pointe du coude et appartient à l'ulna.", "La tête radiale pivote lors de la pronosupination.", "La tubérosité bicipitale du radius reçoit le biceps."],
+        "La fracture du radius distal après chute sur la main tendue est très fréquente.",
+        [
+          q("L'olécrâne appartient à :", ["L'humérus", "Le radius", "L'ulna", "La scapula"], 2, "L'olécrâne est la saillie postérieure de l'ulna."),
+          q("Le biceps s'insère distalement sur :", ["L'olécrâne", "La tubérosité bicipitale du radius", "Le capitulum", "Le scaphoïde"], 1, "Cette insertion explique son rôle puissant de supinateur.")
+        ]
+      ),
+      7: details(
+        "Raisonner avec l'anatomie",
+        "Un cas clinique se résout en reliant localisation, mécanisme et structure anatomique.",
+        ["Choc sur la pointe du coude + extension active impossible : penser olécrâne.", "Douleur externe de coude à la préhension : penser épicondylite latérale.", "Fourmillements auriculaire-annulaire : penser nerf ulnaire."],
+        "La kinésithérapie commence souvent par une hypothèse anatomique simple et bien formulée.",
+        [
+          q("Extension active impossible après choc sur la pointe du coude : structure suspecte ?", ["Épicondyle latéral", "Olécrâne", "Tête radiale", "Scaphoïde"], 1, "Le triceps s'insère sur l'olécrâne."),
+          q("Le nerf qui passe derrière l'épicondyle médial est :", ["Radial", "Axillaire", "Ulnaire", "Médian"], 2, "Le nerf ulnaire chemine dans la gouttière épitrochléo-olécrânienne.")
+        ]
+      ),
+      8: details(
+        "Les os du carpe",
+        "Le carpe comprend 8 os en deux rangées de 4.",
+        ["Rangée proximale : scaphoïde, lunatum, triquetrum, pisiforme.", "Rangée distale : trapèze, trapézoïde, capitatum, hamatum.", "Douleur en tabatière anatomique après chute : suspecter le scaphoïde."],
+        "La fracture du scaphoïde peut être invisible à la radio initiale ; elle mérite immobilisation et imagerie adaptée.",
+        [
+          q("Combien d'os composent le carpe ?", ["6", "8", "10", "14"], 1, "Le carpe compte 8 os."),
+          q("Douleur en tabatière anatomique après chute : quel os ?", ["Lunatum", "Scaphoïde", "Pisiforme", "Hamatum"], 1, "La tabatière anatomique est un repère classique du scaphoïde.")
+        ]
+      ),
+      9: details(
+        "Métacarpe & phalanges",
+        "La main possède 5 métacarpes et 14 phalanges.",
+        ["Le pouce a 2 phalanges ; les doigts II à V en ont 3.", "L'articulation trapézo-métacarpienne permet l'opposition du pouce.", "Les IPP et IPD sont des charnières fonctionnellement très importantes."],
+        "La perte d'opposition du pouce altère fortement la préhension fine.",
+        [
+          q("Combien de phalanges dans une main ?", ["10", "12", "14", "16"], 2, "4 doigts à 3 phalanges et un pouce à 2 phalanges : total 14."),
+          q("L'opposition du pouce dépend surtout de l'articulation :", ["Radio-carpienne", "Trapézo-métacarpienne", "Huméro-radiale", "AC"], 1, "Cette articulation en selle rend l'opposition possible.")
+        ]
+      ),
+      10: details(
+        "Bilan semaine 1",
+        "Tu consolides les repères spatiaux et l'ostéologie du membre supérieur.",
+        ["La clavicule relie le membre supérieur au thorax.", "La scapula porte la glène.", "Radius côté pouce, ulna côté auriculaire.", "Le carpe comporte 8 os et la main 14 phalanges."],
+        "Ce bilan vérifie que les repères de base sont disponibles avant l'arthrologie et la myologie.",
+        [
+          q("La scapula s'articule avec l'humérus par :", ["L'acromion", "La cavité glénoïde", "Le processus coracoïde", "La fosse subscapulaire"], 1, "La glène reçoit la tête humérale."),
+          q("En position anatomique, le radius est du côté :", ["Auriculaire", "Pouce", "Médial", "Postérieur"], 1, "Le radius est latéral, côté pouce."),
+          q("La clavicule s'articule médialement avec :", ["Le sternum", "La scapula", "L'humérus", "Le radius"], 0, "C'est l'articulation sterno-claviculaire.")
+        ]
+      )
+    };
+
+    const DEFAULT_QUIZZES = {
+      msArthro: [
+        q("Le labrum glénoïdal sert principalement à :", ["Approfondir la glène", "Fléchir le coude", "Former la clavicule", "Protéger le scaphoïde"], 0, "Le labrum augmente la congruence et la stabilité de la glène."),
+        q("Le rythme scapulo-huméral classique est proche de :", ["1/1", "2/1", "4/1", "1/4"], 1, "En élévation, environ 2 degrés viennent de la GH pour 1 degré de rotation scapulaire.")
+      ],
+      msMyo: [
+        q("La coiffe des rotateurs stabilise l'épaule en :", ["Centrant la tête humérale", "Étendant les doigts", "Verrouillant le coude", "Éloignant la clavicule"], 0, "Elle centre dynamiquement la tête humérale dans la glène."),
+        q("Le nerf radial est surtout associé à :", ["La pince fine", "Les extenseurs", "Les adducteurs de hanche", "Le triceps sural"], 1, "Le radial innerve les principaux extenseurs du membre supérieur.")
+      ],
+      miOsteo: [
+        q("L'os coxal résulte de la fusion de :", ["Ilion, ischion, pubis", "Tibia, fibula, patella", "Radius, ulna, carpe", "Sacrum, fémur, talus"], 0, "Les trois pièces convergent au niveau de l'acétabulum."),
+        q("La patella augmente l'efficacité du quadriceps en augmentant :", ["Le bras de levier", "La longueur du tibia", "La rotation du talus", "La taille du ménisque"], 0, "Elle éloigne le tendon de l'axe de rotation du genou.")
+      ],
+      miMyo: [
+        q("Le moyen fessier stabilise surtout :", ["Le bassin en appui unipodal", "Le poignet", "Le canal carpien", "La clavicule"], 0, "Il empêche la chute du bassin côté oscillant."),
+        q("Le nerf fibulaire commun lésé peut provoquer :", ["Main tombante", "Steppage", "Perte d'opposition du pouce", "Douleur en tabatière"], 1, "La perte de flexion dorsale entraîne un pied tombant et un steppage.")
+      ],
+      final: [
+        q("Douleur en tabatière anatomique avec radio initiale normale : conduite prudente ?", ["Mobiliser immédiatement", "Immobiliser et rechercher une fracture du scaphoïde", "Tester le LCA", "Renforcer le quadriceps"], 1, "La fracture du scaphoïde peut être occulte au départ."),
+        q("Raccourcissement + rotation externe après chute chez une personne âgée évoque :", ["Fracture du col fémoral", "Entorse de cheville", "Tennis elbow", "Canal carpien"], 0, "C'est une présentation classique de fracture du col fémoral."),
+        q("Douleur latérale de genou chez le coureur après un délai reproductible évoque :", ["Syndrome de la bandelette ilio-tibiale", "Fracture du scaphoïde", "Luxation du coude", "Canal carpien"], 0, "La BIT peut frotter sur le condyle fémoral latéral.")
+      ]
+    };
+
+    const GLOSSARY = [
+      ["Position anatomique", "Corps debout, face en avant, paumes vers l'avant. Référence universelle."],
+      ["Plan sagittal", "Divise le corps en droite/gauche. Mouvements : flexion et extension."],
+      ["Plan frontal", "Divise le corps en avant/arrière. Mouvements : abduction et adduction."],
+      ["Plan transversal", "Divise le corps en haut/bas. Mouvements : rotations."],
+      ["Proximal", "Plus proche de la racine du membre."],
+      ["Distal", "Plus éloigné de la racine du membre."],
+      ["Médial", "Vers la ligne médiane du corps."],
+      ["Latéral", "À l'écart de la ligne médiane."],
+      ["Pronation", "Rotation de l'avant-bras amenant la paume vers le bas."],
+      ["Supination", "Rotation de l'avant-bras amenant la paume vers le haut."],
+      ["LCA", "Ligament croisé antérieur, frein de la translation tibiale antérieure."],
+      ["Coiffe des rotateurs", "SITS : sus-épineux, infra-épineux, petit rond, sous-scapulaire."]
+    ];
+
+    const MEMO_DOMAINS = [
+      ["Ostéologie MS", "MS", [1, 10]],
+      ["Arthrologie MS", "AC", [11, 14]],
+      ["Myologie MS", "MM", [15, 20]],
+      ["Ostéologie MI", "MI", [21, 28]],
+      ["Arthrologie MI", "GE", [29, 30]],
+      ["Myologie MI", "MY", [31, 40]]
+    ];
+
+    function day(number, title, meta, duration, kind) {
+      return { number, title, meta, duration, kind };
+    }
+
+    function q(question, options, correct, explanation) {
+      return { question, options, correct, explanation };
+    }
+
+    function details(title, intro, points, clinical, quiz) {
+      return { title, intro, points, clinical, quiz };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
+          memoCards: Array.isArray(parsed.memoCards) ? parsed.memoCards : [],
+          quizScores: parsed.quizScores && typeof parsed.quizScores === "object" ? parsed.quizScores : {}
+        };
+      } catch (error) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        toast("Sauvegarde locale indisponible.");
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function byId(id) {
+      return document.getElementById(id);
+    }
+
+    function getYoutubeQuery(info) {
+      const base = `${info.title} ${info.meta}`;
+      if (info.number <= 20) return `anatomie membre supérieur ${base} kinésithérapie français`;
+      if (info.number <= 40) return `anatomie membre inférieur ${base} kinésithérapie français`;
+      return `anatomie ${base} kinésithérapie français`;
+    }
+
+    function getYoutubeUrl(info) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(getYoutubeQuery(info))}`;
+    }
+
+    function renderYoutubeBlock(info) {
+      const query = getYoutubeQuery(info);
+      const url = getYoutubeUrl(info);
+      const broaderUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`anatomie ${info.title} cours français`)}`;
+      return `
+        <div class="media-block">
+          <div class="media-header"><span class="media-label">Vidéo YouTube du jour</span></div>
+          <div class="youtube-card">
+            <span class="youtube-title">${escapeHtml(info.title)}</span>
+            <p class="youtube-desc">Recherche ciblée : ${escapeHtml(query)}. Choisis de préférence une vidéo courte, claire et issue d'une chaîne pédagogique reconnue.</p>
+            <div class="youtube-actions">
+              <a class="youtube-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube</a>
+              <a class="youtube-link secondary" href="${escapeHtml(broaderUrl)}" target="_blank" rel="noopener noreferrer">Recherche élargie</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getWeekNumber(dayNumber) {
+      return Math.ceil(dayNumber / 10);
+    }
+
+    function getWeekByNumber(number) {
+      return WEEKS.find((week) => week.number === number) || WEEKS[0];
+    }
+
+    function getDayInfo(dayNumber) {
+      for (const week of WEEKS) {
+        const item = week.days.find((candidate) => candidate.number === dayNumber);
+        if (item) return { ...item, week: week.number, weekTitle: week.title };
+      }
+      return { ...WEEKS[0].days[0], week: 1, weekTitle: WEEKS[0].title };
+    }
+
+    function normalizedCompletedDays() {
+      return [...new Set(state.completedDays.map(Number).filter((dayNumber) => dayNumber >= 1 && dayNumber <= TOTAL_DAYS))].sort((a, b) => a - b);
+    }
+
+    function isDayDone(dayNumber) {
+      return normalizedCompletedDays().includes(dayNumber);
+    }
+
+    function getCurrentDay() {
+      for (let dayNumber = 1; dayNumber <= TOTAL_DAYS; dayNumber += 1) {
+        if (!isDayDone(dayNumber)) return dayNumber;
+      }
+      return TOTAL_DAYS;
+    }
+
+    function getAverageScore() {
+      const scores = Object.values(state.quizScores);
+      let scoreSum = 0;
+      let totalSum = 0;
+      for (const entry of scores) {
+        if (typeof entry === "number") {
+          scoreSum += entry;
+          totalSum += 4;
+        } else if (entry && typeof entry === "object") {
+          scoreSum += Number(entry.score) || 0;
+          totalSum += Number(entry.total) || 0;
+        }
+      }
+      return totalSum > 0 ? Math.round((scoreSum / totalSum) * 100) : null;
+    }
+
+    function getStreak() {
+      let streak = 0;
+      for (let dayNumber = 1; dayNumber <= TOTAL_DAYS; dayNumber += 1) {
+        if (isDayDone(dayNumber)) streak += 1;
+        else break;
+      }
+      return streak;
+    }
+
+    function getLessonDetails(dayNumber) {
+      const item = getDayInfo(dayNumber);
+      if (DETAILS[dayNumber]) return DETAILS[dayNumber];
+
+      let key = "final";
+      if (dayNumber >= 11 && dayNumber <= 14) key = "msArthro";
+      if (dayNumber >= 15 && dayNumber <= 20) key = "msMyo";
+      if (dayNumber >= 21 && dayNumber <= 30) key = "miOsteo";
+      if (dayNumber >= 31 && dayNumber <= 39) key = "miMyo";
+
+      return details(
+        item.title,
+        `Cette session te fait travailler : ${item.meta.toLowerCase()}.`,
+        [
+          `Repère clé : ${item.meta}.`,
+          "Relie toujours la structure à sa fonction, puis à un exemple clinique.",
+          "Après lecture, reformule la notion en une phrase courte avant de passer au quiz."
+        ],
+        "En pratique, l'anatomie utile est celle qui aide à comprendre un geste, une douleur ou une limitation.",
+        DEFAULT_QUIZZES[key]
+      );
+    }
+
+    function setupOnboarding() {
+      renderOnboardingDots();
+      document.querySelectorAll("[data-ob-next]").forEach((button) => {
+        button.addEventListener("click", () => moveOnboarding(1));
+      });
+      document.querySelectorAll("[data-ob-prev]").forEach((button) => {
+        button.addEventListener("click", () => moveOnboarding(-1));
+      });
+      byId("start-app-btn").addEventListener("click", startApp);
+    }
+
+    function renderOnboardingDots() {
+      document.querySelectorAll("[data-dots]").forEach((container) => {
+        container.innerHTML = Array.from({ length: 4 }, (_, index) => `<span class="dot ${index === onboardingIndex ? "active" : ""}"></span>`).join("");
+      });
+    }
+
+    function moveOnboarding(direction) {
+      const slides = [...document.querySelectorAll(".ob-slide")];
+      slides[onboardingIndex]?.classList.remove("active");
+      onboardingIndex += direction;
+      if (onboardingIndex >= slides.length) {
+        startApp();
+        return;
+      }
+      if (onboardingIndex < 0) onboardingIndex = 0;
+      slides[onboardingIndex]?.classList.add("active");
+      renderOnboardingDots();
+    }
+
+    function startApp() {
+      state.onboarded = true;
+      saveState();
+      byId("onboarding").classList.remove("show");
+      refreshUI();
+    }
+
+    function setupNavigation() {
+      document.querySelectorAll(".nav-btn").forEach((button) => {
+        button.addEventListener("click", () => switchScreen(button.dataset.screen, button));
+      });
+    }
+
+    function switchScreen(screenName, button) {
+      document.querySelectorAll(".screen").forEach((screen) => screen.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((navButton) => navButton.classList.remove("active"));
+      byId(`screen-${screenName}`)?.classList.add("active");
+      button.classList.add("active");
+      if (screenName === "revisions") renderRevisions();
+      if (screenName === "evaluation") renderEvaluations();
+      if (screenName === "profil") renderProfile();
+    }
+
+    function renderHome() {
+      const completed = normalizedCompletedDays();
+      const currentDay = getCurrentDay();
+      const current = getDayInfo(currentDay);
+      const percent = Math.round((completed.length / TOTAL_DAYS) * 100);
+      const average = getAverageScore();
+
+      byId("progress-percent").innerHTML = `${percent}<span>%</span>`;
+      byId("progress-fill").style.width = `${percent}%`;
+      byId("progress-week-label").textContent = `Semaine ${current.week} - ${current.weekTitle}`;
+      byId("stat-days").textContent = completed.length;
+      byId("stat-score").textContent = average === null ? "-" : `${average}%`;
+      byId("stat-streak").textContent = getStreak();
+
+      byId("today-tag").textContent = `Jour ${current.number} - Semaine ${current.week}`;
+      byId("today-title").textContent = current.title;
+      byId("today-meta").innerHTML = `<span>${escapeHtml(current.duration)}</span><span>${kindLabel(current.kind)}</span><span>Quiz</span>`;
+      byId("today-card").onclick = () => openLesson(current.number);
+
+      byId("progress-weeks").innerHTML = WEEKS.map((week) => {
+        const weekDays = week.days.map((item) => item.number);
+        const done = weekDays.every((dayNumber) => isDayDone(dayNumber));
+        const active = week.number === current.week && !done;
+        return `<span class="week-mark ${done ? "done" : active ? "active" : ""}"></span>`;
+      }).join("");
+
+      byId("calendar-grid").innerHTML = Array.from({ length: TOTAL_DAYS }, (_, index) => {
+        const dayNumber = index + 1;
+        const cls = isDayDone(dayNumber) ? "done" : dayNumber === currentDay ? "current" : "";
+        return `<button class="cal-day ${cls}" type="button" data-open-day="${dayNumber}" aria-label="Ouvrir le jour ${dayNumber}">${dayNumber}</button>`;
+      }).join("");
+      byId("calendar-grid").querySelectorAll("[data-open-day]").forEach((button) => {
+        button.addEventListener("click", () => openLesson(Number(button.dataset.openDay)));
+      });
+    }
+
+    function kindLabel(kind) {
+      if (kind === "video") return "Vidéo";
+      if (kind === "eval") return "Bilan";
+      if (kind === "final") return "Final";
+      return "Lecture";
+    }
+
+    function renderWeekTabs() {
+      byId("week-tabs").innerHTML = WEEKS.map((week) => (
+        `<button class="week-tab ${week.number === currentWeek ? "active" : ""}" type="button" data-week="${week.number}">Semaine ${week.number}</button>`
+      )).join("");
+
+      byId("week-tabs").querySelectorAll("[data-week]").forEach((button) => {
+        button.addEventListener("click", () => {
+          currentWeek = Number(button.dataset.week);
+          renderProgramme();
+        });
+      });
+    }
+
+    function renderProgramme() {
+      renderWeekTabs();
+      const week = getWeekByNumber(currentWeek);
+      const currentDay = getCurrentDay();
+      byId("week-content").innerHTML = `
+        <div class="week-header-card">
+          <h2>S${week.number} - ${escapeHtml(week.title)}</h2>
+          <p>${escapeHtml(week.objective)}</p>
+        </div>
+        <div class="day-list">
+          ${week.days.map((item) => {
+            const done = isDayDone(item.number);
+            const active = item.number === currentDay && !done;
+            return `
+              <button class="day-item ${done ? "done" : active ? "current" : ""}" type="button" data-open-day="${item.number}">
+                <span class="day-num">${item.number}</span>
+                <span class="day-info">
+                  <span class="day-title">${escapeHtml(item.title)}</span>
+                  <span class="day-meta">${escapeHtml(item.meta)} - ${escapeHtml(item.duration)}</span>
+                </span>
+                <span class="day-status">${done ? "✓" : statusForKind(item.kind)}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      byId("week-content").querySelectorAll("[data-open-day]").forEach((button) => {
+        button.addEventListener("click", () => openLesson(Number(button.dataset.openDay)));
+      });
+    }
+
+    function statusForKind(kind) {
+      if (kind === "final") return "★";
+      if (kind === "eval") return "◎";
+      if (kind === "video") return "▶";
+      return "≡";
+    }
+
+    function renderRevisions() {
+      byId("memo-grid").innerHTML = MEMO_DOMAINS.map(([label, icon, range]) => {
+        const count = state.memoCards.filter((card) => card.day >= range[0] && card.day <= range[1]).length;
+        const width = Math.min(100, count * 20);
+        return `
+          <button class="memo-card" type="button" data-memo-range="${range[0]}-${range[1]}">
+            <div class="memo-icon">${escapeHtml(icon)}</div>
+            <div class="memo-title">${escapeHtml(label)}</div>
+            <div class="memo-count">${count} carte${count > 1 ? "s" : ""}</div>
+            <div class="memo-bar"><div class="memo-bar-fill" style="width: ${width}%"></div></div>
+          </button>
+        `;
+      }).join("");
+
+      byId("memo-grid").querySelectorAll("[data-memo-range]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const [start, end] = button.dataset.memoRange.split("-").map(Number);
+          const cards = state.memoCards.filter((card) => card.day >= start && card.day <= end);
+          if (!cards.length) {
+            toast("Aucune carte pour ce domaine pour le moment.");
+            return;
+          }
+          toast(cards[0].question);
+        });
+      });
+
+      byId("glossary").innerHTML = GLOSSARY.map(([term, definition]) => `
+        <div class="glossary-term small-card">
+          <strong>${escapeHtml(term)}</strong>
+          <span>${escapeHtml(definition)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderEvaluations() {
+      const evals = [
+        { title: "Bilan semaine 1", desc: "Langage anatomique + ostéologie MS", day: 10, unlock: 1 },
+        { title: "Bilan semaine 2", desc: "Arthrologie & myologie MS", day: 20, unlock: 11 },
+        { title: "Bilan semaine 3", desc: "Ostéologie & arthrologie MI", day: 30, unlock: 21 },
+        { title: "Évaluation de positionnement", desc: "Jour 40 - 60 à 75 min - 100 points", day: 40, unlock: 39, final: true }
+      ];
+
+      byId("eval-cards").innerHTML = `
+        ${evals.map((item) => {
+          const done = isDayDone(item.day);
+          const available = done || isDayDone(item.unlock) || (item.final && state.demoFinalUnlocked);
+          return `
+            <button class="eval-card ${available ? "" : "locked"}" type="button" data-eval-day="${item.day}" ${available ? "" : "aria-disabled=\"true\""}>
+              <div class="eval-top">
+                <div>
+                  <div class="eval-title">${escapeHtml(item.title)}</div>
+                  <div class="eval-desc">${escapeHtml(item.desc)}</div>
+                </div>
+                <span class="badge ${done ? "done" : available ? "available" : "locked"}">${done ? "Terminé" : available ? "Disponible" : "Verrouillé"}</span>
+              </div>
+              ${item.final ? `
+                <div class="eval-parts">
+                  <span>Partie 1 - Identification anatomique</span>
+                  <span>Partie 2 - Vocabulaire & langage</span>
+                  <span>Partie 3 - Anatomie fonctionnelle</span>
+                  <span>Partie 4 - Cas cliniques</span>
+                  <span>Partie 5 - Synthèse personnelle</span>
+                </div>` : ""}
+            </button>
+          `;
+        }).join("")}
+        <button class="demo-btn" type="button" id="unlock-final">Mode démo : déverrouiller l'évaluation finale</button>
+      `;
+
+      byId("eval-cards").querySelectorAll("[data-eval-day]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.classList.contains("locked")) {
+            toast("Cette évaluation se débloque avec la progression.");
+            return;
+          }
+          openLesson(Number(button.dataset.evalDay));
+        });
+      });
+
+      byId("unlock-final").addEventListener("click", () => {
+        state.demoFinalUnlocked = true;
+        saveState();
+        renderEvaluations();
+        toast("Évaluation finale déverrouillée en mode démo.");
+      });
+    }
+
+    function setupPlatformForm() {
+      byId("platform-toggle").addEventListener("click", () => {
+        const form = byId("platform-form");
+        if (!form.innerHTML.trim()) renderPlatformForm();
+        form.classList.toggle("show");
+        if (form.classList.contains("show")) form.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function renderPlatformForm() {
+      const questions = [
+        "L'application était facile à utiliser et à naviguer",
+        "Le programme était bien organisé et progressif",
+        "La charge de travail quotidienne était adaptée",
+        "J'ai le sentiment d'avoir progressé en anatomie",
+        "Je recommanderais cette app à un futur étudiant IFMK"
+      ];
+      const contexts = [
+        ["Licence d'origine", ["SVT", "Autre bio", "Autre"]],
+        ["Rythme suivi", ["Complet", "Partiel", "Accéléré"]],
+        ["Période d'utilisation", ["Juillet", "Août", "Les deux"]]
+      ];
+
+      byId("platform-form").innerHTML = `
+        <div class="privacy">Évaluation 100% anonyme. Aucun champ identifiant. Finalité : amélioration pédagogique interne uniquement.</div>
+        <div class="section-title" style="padding: 0; margin-top: 0;">A - Expérience globale</div>
+        ${questions.map((question, index) => `
+          <div class="likert-group">
+            <div class="likert-q">${index + 1}. ${escapeHtml(question)}</div>
+            <div class="likert-scale">
+              ${[1, 2, 3, 4, 5].map((value) => `<button class="likert-btn" type="button">${value}</button>`).join("")}
+            </div>
+            <div class="likert-labels"><span>Pas du tout</span><span>Tout à fait</span></div>
+          </div>
+        `).join("")}
+        <div class="section-title" style="padding: 0;">B - Questions ouvertes</div>
+        ${["Qu'est-ce qui t'a le plus aidé ?", "Qu'est-ce qui mériterait d'être amélioré ?", "Un sujet anatomique à développer davantage ?"].map((label) => `
+          <div class="open-q-group">
+            <div class="open-q-label">${escapeHtml(label)}</div>
+            <textarea class="open-textarea" placeholder="Ta réponse..."></textarea>
+          </div>
+        `).join("")}
+        <div class="section-title" style="padding: 0;">C - Contexte anonyme optionnel</div>
+        ${contexts.map(([label, options]) => `
+          <div class="open-q-group">
+            <div class="open-q-label">${escapeHtml(label)}</div>
+            <div class="chip-row">${options.map((option) => `<button class="chip" type="button">${escapeHtml(option)}</button>`).join("")}</div>
+          </div>
+        `).join("")}
+        <button class="btn-primary" type="button" id="send-platform">Envoyer mon évaluation anonyme</button>
+      `;
+
+      byId("platform-form").querySelectorAll(".likert-scale").forEach((scale) => {
+        scale.addEventListener("click", (event) => {
+          if (!event.target.classList.contains("likert-btn")) return;
+          scale.querySelectorAll(".likert-btn").forEach((button) => button.classList.remove("selected"));
+          event.target.classList.add("selected");
+        });
+      });
+
+      byId("platform-form").querySelectorAll(".chip-row").forEach((row) => {
+        row.addEventListener("click", (event) => {
+          if (!event.target.classList.contains("chip")) return;
+          row.querySelectorAll(".chip").forEach((button) => button.classList.remove("selected"));
+          event.target.classList.add("selected");
+        });
+      });
+
+      byId("send-platform").addEventListener("click", () => toast("Formulaire envoyé. Merci pour ton retour."));
+    }
+
+    function renderProfile() {
+      const completed = normalizedCompletedDays();
+      const average = getAverageScore();
+      byId("profile-days").textContent = completed.length;
+      byId("profile-score").textContent = average === null ? "-" : `${average}%`;
+      byId("profile-memos").textContent = state.memoCards.length;
+
+      byId("domain-profile").innerHTML = MEMO_DOMAINS.map(([label, , range]) => {
+        const total = range[1] - range[0] + 1;
+        const count = completed.filter((dayNumber) => dayNumber >= range[0] && dayNumber <= range[1]).length;
+        const pct = Math.round((count / total) * 100);
+        return `
+          <div class="domain-row">
+            <span>${escapeHtml(label)}</span>
+            <span class="domain-bar"><span class="domain-fill" style="width: ${pct}%"></span></span>
+            <span>${pct}%</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setupSettings() {
+      document.querySelectorAll("[data-toast]").forEach((element) => {
+        element.addEventListener("click", () => toast(element.dataset.toast));
+      });
+      byId("reset-btn").addEventListener("click", () => {
+        if (!confirm("Réinitialiser toute la progression ?")) return;
+        state = { ...DEFAULT_STATE, onboarded: true };
+        saveState();
+        refreshUI();
+        toast("Progression réinitialisée.");
+      });
+    }
+
+    function openLesson(dayNumber) {
+      const info = getDayInfo(dayNumber);
+      const detail = getLessonDetails(dayNumber);
+      const questions = detail.quiz.map((question) => ({ ...question }));
+
+      lessonRuntime = {
+        day: dayNumber,
+        info,
+        detail,
+        section: 0,
+        quiz: {
+          questions,
+          current: 0,
+          score: 0,
+          answered: false,
+          finished: false,
+          missed: []
+        }
+      };
+
+      byId("lesson-tag").textContent = `Semaine ${info.week} - Jour ${info.number}`;
+      byId("lesson-heading").textContent = info.title;
+      byId("lesson-time").textContent = info.duration;
+      byId("lesson-screen").classList.add("show");
+      renderLessonSection();
+    }
+
+    function closeLesson() {
+      byId("lesson-screen").classList.remove("show");
+      lessonRuntime = null;
+    }
+
+    function setupLessonControls() {
+      byId("lesson-close").addEventListener("click", closeLesson);
+      byId("lesson-prev").addEventListener("click", lessonPrev);
+      byId("lesson-next").addEventListener("click", lessonNext);
+    }
+
+    function renderLessonSection() {
+      if (!lessonRuntime) return;
+      const sections = ["intro", "content", "quiz"];
+      const current = sections[lessonRuntime.section];
+      const percent = Math.round(((lessonRuntime.section + 1) / sections.length) * 100);
+      byId("lesson-progress-fill").style.width = `${percent}%`;
+      byId("lesson-prev").style.display = lessonRuntime.section === 0 ? "none" : "block";
+      byId("lesson-next").textContent = lessonRuntime.section === sections.length - 1 ? "Terminer la session" : "Suivant";
+
+      if (current === "intro") renderLessonIntro();
+      if (current === "content") renderLessonContent();
+      if (current === "quiz") renderQuiz();
+      byId("lesson-body").scrollTop = 0;
+    }
+
+    function renderLessonIntro() {
+      const { info, detail } = lessonRuntime;
+      byId("lesson-body").innerHTML = `
+        <div class="lesson-title">${escapeHtml(detail.title)}</div>
+        <p class="lesson-intro">${escapeHtml(detail.intro)}</p>
+        ${renderYoutubeBlock(info)}
+        <div class="notice"><strong>Objectif :</strong> comprendre la fonction avant de mémoriser les détails.</div>
+      `;
+    }
+
+    function renderLessonContent() {
+      const { detail } = lessonRuntime;
+      byId("lesson-body").innerHTML = `
+        <div class="lesson-title">À retenir</div>
+        <div class="key-points">
+          ${detail.points.map((point) => `
+            <div class="key-point"><div class="kp-dot"></div><p>${escapeHtml(point)}</p></div>
+          `).join("")}
+        </div>
+        <div class="content-block">
+          <h3>Point clinique</h3>
+          <p>${escapeHtml(detail.clinical)}</p>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const quiz = lessonRuntime.quiz;
+      if (quiz.finished) {
+        renderQuizResult();
+        return;
+      }
+
+      const currentQuestion = quiz.questions[quiz.current];
+      byId("lesson-body").innerHTML = `
+        <div class="quiz-container">
+          <div class="quiz-progress-text">Question ${quiz.current + 1} sur ${quiz.questions.length}</div>
+          <div class="quiz-question">${escapeHtml(currentQuestion.question)}</div>
+          <div class="quiz-options">
+            ${currentQuestion.options.map((option, index) => `
+              <button class="quiz-opt" type="button" data-choice="${index}">${escapeHtml(option)}</button>
+            `).join("")}
+          </div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <button class="quiz-next-btn" id="quiz-next-question" type="button">${quiz.current + 1 < quiz.questions.length ? "Question suivante" : "Voir mes résultats"}</button>
+        </div>
+      `;
+
+      byId("lesson-body").querySelectorAll("[data-choice]").forEach((button) => {
+        button.addEventListener("click", () => answerQuiz(Number(button.dataset.choice)));
+      });
+      byId("quiz-next-question").addEventListener("click", nextQuizQuestion);
+    }
+
+    function answerQuiz(choiceIndex) {
+      const quiz = lessonRuntime.quiz;
+      if (quiz.answered) return;
+      quiz.answered = true;
+
+      const question = quiz.questions[quiz.current];
+      const options = byId("lesson-body").querySelectorAll(".quiz-opt");
+      options.forEach((button) => button.disabled = true);
+      options[question.correct]?.classList.add("correct");
+      if (choiceIndex !== question.correct) {
+        options[choiceIndex]?.classList.add("wrong");
+        quiz.missed.push({
+          day: lessonRuntime.day,
+          question: question.question,
+          answer: question.options[question.correct]
+        });
+      } else {
+        quiz.score += 1;
+      }
+
+      const feedback = byId("quiz-feedback");
+      feedback.className = `quiz-feedback show ${choiceIndex === question.correct ? "correct" : "wrong"}`;
+      feedback.textContent = `${choiceIndex === question.correct ? "Bonne réponse. " : "Pas tout à fait. "}${question.explanation}`;
+      byId("quiz-next-question").classList.add("show");
+    }
+
+    function nextQuizQuestion() {
+      const quiz = lessonRuntime.quiz;
+      if (!quiz.answered) return;
+      quiz.current += 1;
+      quiz.answered = false;
+      if (quiz.current >= quiz.questions.length) {
+        quiz.finished = true;
+        renderQuizResult();
+        return;
+      }
+      renderQuiz();
+    }
+
+    function renderQuizResult() {
+      const quiz = lessonRuntime.quiz;
+      const total = quiz.questions.length;
+      const percent = Math.round((quiz.score / total) * 100);
+      const message = percent >= 75 ? "Très solide." : percent >= 50 ? "Bonne base, à consolider." : "À revoir tranquillement.";
+      byId("lesson-body").innerHTML = `
+        <div class="quiz-container" style="text-align: center;">
+          <div class="score-circle">${quiz.score}/${total}</div>
+          <div class="lesson-title" style="font-size: 19px;">${escapeHtml(message)}</div>
+          <p class="lesson-intro">Score : ${percent}%. ${quiz.missed.length ? "Des cartes mémo seront ajoutées à tes révisions." : "Aucune carte mémo nécessaire pour cette session."}</p>
+        </div>
+      `;
+      byId("lesson-next").textContent = "Terminer la session";
+    }
+
+    function lessonNext() {
+      if (!lessonRuntime) return;
+      if (lessonRuntime.section === 2 && !lessonRuntime.quiz.finished) {
+        toast("Termine le quiz avant de valider la session.");
+        return;
+      }
+      if (lessonRuntime.section >= 2) {
+        completeLesson();
+        return;
+      }
+      lessonRuntime.section += 1;
+      renderLessonSection();
+    }
+
+    function lessonPrev() {
+      if (!lessonRuntime || lessonRuntime.section === 0) return;
+      lessonRuntime.section -= 1;
+      renderLessonSection();
+    }
+
+    function completeLesson() {
+      const dayNumber = lessonRuntime.day;
+      if (!isDayDone(dayNumber)) {
+        state.completedDays.push(dayNumber);
+      }
+      state.quizScores[dayNumber] = {
+        score: lessonRuntime.quiz.score,
+        total: lessonRuntime.quiz.questions.length
+      };
+
+      state.memoCards = [
+        ...state.memoCards.filter((card) => card.day !== dayNumber),
+        ...lessonRuntime.quiz.missed
+      ];
+
+      saveState();
+      closeLesson();
+      refreshUI();
+      toast("Session complétée.");
+    }
+
+    function refreshUI() {
+      renderHome();
+      renderProgramme();
+      renderRevisions();
+      renderEvaluations();
+      renderProfile();
+    }
+
+    function toast(message) {
+      const toastElement = byId("toast");
+      toastElement.textContent = message;
+      toastElement.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastElement.classList.remove("show"), 2800);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setupOnboarding();
+      setupNavigation();
+      setupLessonControls();
+      setupPlatformForm();
+      setupSettings();
+      refreshUI();
+
+      if (state.onboarded) {
+        byId("onboarding").classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
